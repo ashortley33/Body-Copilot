@@ -1,0 +1,52 @@
+{
+  "files": [
+    {
+      "compressed": "activity_features.csv.gz",
+      "output": "activity_features.csv",
+      "sha256": "d4d46bdf569413c999153d13d2d749797aaf76988315997b3c4db0f1cd1c720e",
+      "bytes": 17175409
+    },
+    {
+      "compressed": "inputs/cohort_and_observed_wearables.csv.gz",
+      "output": "inputs/cohort_and_observed_wearables.csv",
+      "sha256": "7e8d912e6d5dbfa6368a4b75913e9a9ceeed66365f416155d101dc789cf80161",
+      "bytes": 13483822
+    },
+    {
+      "compressed": "inputs/exercise_intervals_no_test.csv.gz",
+      "output": "inputs/exercise_intervals_no_test.csv",
+      "sha256": "a595a413cfa7973595c847164dd1237172ab06abf72eddd3f6dd2a15a59a07ad",
+      "bytes": 367653
+    },
+    {
+      "compressed": "inputs/hourly_source_no_test.csv.gz",
+      "output": "inputs/hourly_source_no_test.csv",
+      "sha256": "bb1704e757c85d29c590ae550ae5b6552c95fecaa941e6ed94c5246e06cd5e0f",
+      "bytes": 3985898
+    },
+    {
+      "compressed": "results/activity_interval_audit.csv.gz",
+      "output": "results/activity_interval_audit.csv",
+      "sha256": "7265752385cbc03b969ab63b43d6620c34cf94d418ad375ee42ee6e546774f9f",
+      "bytes": 455589
+    },
+    {
+      "compressed": "results/hourly_labels.csv.gz",
+      "output": "results/hourly_labels.csv",
+      "sha256": "ee459724245710135550464b65ee248b180ae14d0445dd177c989ba460640fca",
+      "bytes": 7133485
+    },
+    {
+      "compressed": "results/selected_validation_hours.csv.gz",
+      "output": "results/selected_validation_hours.csv",
+      "sha256": "18ae09ffdd9fa17e9bb3f3d1c8f0a51b8ceaba510a242de6ff52a1da33221e99",
+      "bytes": 211337
+    },
+    {
+      "compressed": "results/validation_predictions.csv.gz",
+      "output": "results/validation_predictions.csv",
+      "sha256": "cdee911ee03c39cc9a73017a82271388b87b7efd85da49e9d3a1bf6a084bb534",
+      "bytes": 2325140
+    }
+  ]
+}

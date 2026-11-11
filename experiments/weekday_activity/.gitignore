@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.env
+
+# These exact CSV files are restored from the tracked .csv.gz copies.
+/activity_features.csv
+/inputs/cohort_and_observed_wearables.csv
+/inputs/exercise_intervals_no_test.csv
+/inputs/hourly_source_no_test.csv
+/results/activity_interval_audit.csv
+/results/hourly_labels.csv
+/results/selected_validation_hours.csv
+/results/validation_predictions.csv

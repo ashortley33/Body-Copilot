@@ -1,0 +1,75 @@
+{
+  "target": "1 if a trustworthy recorded activity-session interval overlaps the candidate hour; 0 if none does under coverage rule. This is recorded session occupancy, not every movement or deliberate workout.",
+  "forecast": "Weekly forecast; all feature-source hours end on/before plan_date. Events used as historical positives must also have ended by plan_date. Assumes records available at session end; actual acquisition time unknown. lastModified is not an availability timestamp.",
+  "scope": "Existing corrected train/validation cohort, candidate hours 6 through 21. Exclude newly uncertain labels. All six models share exactly the same rows. No test set loaded/scored.",
+  "label_qc": {
+    "max_elapsed_hours": 12,
+    "max_unlocalized_pause_hours": 2,
+    "action": "Flag longer elapsed intervals or duration-activeDuration >2h as uncertain, not negative. Also flag every conflicting logId/start or duration. Valid overlapping interval establishes a positive even when an uncertain interval also overlaps. Keep original ambiguous-date exclusions. These operational quality screens are not exercise/intensity thresholds."
+  },
+  "features_A": [
+    "hour",
+    "weekday",
+    "history_7d",
+    "history_28d",
+    "prior_fraction_28d",
+    "daytype_hour_rate_28d"
+  ],
+  "features_added_B": [
+    "same_weekday_hour_rate_56d",
+    "same_weekday_hour_observations_56d"
+  ],
+  "features_added_C": [
+    "same_weekday_hour_mean_steps_56d",
+    "mean_steps_7d",
+    "mean_hr_7d",
+    "mean_resting_hr_7d",
+    "mean_hrv_7d",
+    "mean_sleep_hours_7d",
+    "mean_steps_28d",
+    "mean_hr_28d",
+    "mean_resting_hr_28d",
+    "mean_hrv_28d",
+    "mean_sleep_hours_28d",
+    "sd_steps_14d",
+    "sd_hr_14d",
+    "sd_resting_hr_14d",
+    "sd_hrv_14d",
+    "sd_sleep_hours_14d"
+  ],
+  "routine": "For each person and candidate weekday/hour, use earlier 56 calendar days. Shrink same-weekday/hour fraction toward same-person weekday/weekend-hour fraction with 3 prior observations; broader fraction shrinks toward personal same-hour fraction with 3 prior observations. Fall back to overall prior activity fraction, then training median if no history. Observation count is zero when no evidence.",
+  "weekday_steps": "Mean observed hourly steps on the same weekday/hour in preceding 56 days; minimum3 observations; training median if insufficient. No future steps used. This feature belongs to wearable arm C, not routine-only B.",
+  "existing_features": "Rebuild all four history features for session-occupancy outcome with original 7/28-day rules. Reuse observed-only original wearable means7/28days and SD14days, then fit medians on training participant-weeks. Original baselines stay unchanged.",
+  "models": {
+    "LR": {
+      "C": 1,
+      "solver": "lbfgs",
+      "max_iter": 2000,
+      "tol": 1e-06,
+      "time": "one-hot hour,weekday",
+      "numeric": "training StandardScaler"
+    },
+    "HGB": {
+      "learning_rate": 0.05,
+      "max_iter": 100,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "categorical_features": [
+        "hour",
+        "weekday"
+      ],
+      "early_stopping": false,
+      "random_state": 42
+    }
+  },
+  "evaluation": "Train and validation AP, positive prevalence, Brier score; top3 eligible hours per person-week at most1/day, stable ties by date/hour. Per-person validation results and paired changes. No calendar/availability assumption.",
+  "comparison": "B-A tests weekday routine addition. C-B tests wearable addition including time-specific step routine. New-target AP is not directly comparable with old recorded-start AP because prevalence/labels changed.",
+  "validation_reuse": "Exploratory development: validation has been used repeatedly. Final test remains reserved. No new hyperparameter/window search.",
+  "input_sha256": {
+    "exercise_intervals_no_test.csv": "a595a413cfa7973595c847164dd1237172ab06abf72eddd3f6dd2a15a59a07ad",
+    "hourly_source_no_test.csv": "bb1704e757c85d29c590ae550ae5b6552c95fecaa941e6ed94c5246e06cd5e0f",
+    "excluded_ambiguous_dates.csv": "64741cc6fd0dd5a21457f5b2e540ea717be125d92407829b80c02196188f4628",
+    "cohort_and_observed_wearables.csv": "7e8d912e6d5dbfa6368a4b75913e9a9ceeed66365f416155d101dc789cf80161"
+  }
+}

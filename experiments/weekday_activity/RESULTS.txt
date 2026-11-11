@@ -1,0 +1,37 @@
+Body Copilot weekday routine experiment
+
+This is a new exploratory experiment alongside the recorded-start baseline.
+All results below are validation results. The final test set was not loaded or scored.
+
+Target: does a recorded activity session overlap this hour?
+Recorded walks and other activity types count, without a step threshold.
+A negative means no recorded session under the coverage rule. It does not prove inactivity.
+
+Inputs:
+A: candidate hour, weekday, existing personal activity history recalculated for this outcome.
+B: A plus same-weekday/hour activity rate and its observation count over the preceding 56 days.
+C: B plus same-weekday/hour past steps and the existing 7/28-day wearable means and 14-day variability.
+
+Results (AP is a ranking score, not percent accuracy):
+LR_A: AP 0.2641; selected-hour activity 95/425 = 22.4%.
+LR_B: AP 0.2784; selected-hour activity 102/425 = 24.0%.
+LR_C: AP 0.2729; selected-hour activity 101/425 = 23.8%.
+HGB_A: AP 0.2739; selected-hour activity 89/425 = 20.9%.
+HGB_B: AP 0.2833; selected-hour activity 98/425 = 23.1%.
+HGB_C: AP 0.2916; selected-hour activity 97/425 = 22.8%.
+
+Validation: 12,785 eligible hours from 62 people; 1,023 recorded-activity hours (8.0%).
+Selection: up to three highest-ranked eligible hours per person-week, at most one per day. These are retrospective matches, not calendar-feasible recommendations or adherence.
+
+Weekday routines increased AP for both models in this run. Wearables increased boosted-tree AP but decreased logistic-regression AP. Adding wearables reduced selected-hour hits by one for both models.
+The highest AP was boosted trees with wearables (0.2916). The most selected-hour matches were logistic regression with weekday routines (102/425, 24.0%).
+
+Paired AP changes and descriptive participant-bootstrap intervals:
+LR, Added weekday routine: +0.0143, 95% interval [+0.0081, +0.0230].
+LR, Added wearables: -0.0056, 95% interval [-0.0164, +0.0050].
+HGB, Added weekday routine: +0.0094, 95% interval [+0.0006, +0.0203].
+HGB, Added wearables: +0.0083, 95% interval [-0.0035, +0.0249].
+
+These are development results on repeatedly used validation data, not final confirmation. Do not compare this AP directly with the old recorded-start AP: both the outcome and its frequency changed.
+Next decision: confirm with the professor that recorded-session overlap is an acceptable activity proxy, then agree which metric matters most before choosing a final model.
+No real work/school calendar, sitting/walking state classifier, sleep/wake extraction, or stated preferences were inferred or fabricated.

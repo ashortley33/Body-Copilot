@@ -1,0 +1,20 @@
+{
+  "original_cohort_rows": 44993,
+  "retained_rows": 44924,
+  "excluded_hours": 69,
+  "excluded_by_split": {
+    "train": 67,
+    "validation": 2
+  },
+  "raw_event_records": 3295,
+  "trusted_interval_records": 3215,
+  "questionable_interval_records": 80,
+  "questionable_distinct_event_ids": 44,
+  "long_or_paused_distinct_events": 8,
+  "train_rows": 32139,
+  "validation_rows": 12785,
+  "validation_people": 62,
+  "unknown_history_hours": 135,
+  "test_rows_loaded": 0,
+  "test_rows_scored": 0
+}

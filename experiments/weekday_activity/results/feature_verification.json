@@ -1,0 +1,7 @@
+{
+  "manual_formula_rows": 30,
+  "max_rate_formula_difference": 0.0,
+  "source_cutoff_checks_passed": 492,
+  "maximum_same_weekday_hour_observations": 8,
+  "unfinished_session_history_hours_excluded_across_forecasts": 0
+}

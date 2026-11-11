@@ -1,0 +1,111 @@
+{
+  "versions": {
+    "python": "3.12.14",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "joblib": "1.5.3"
+  },
+  "fits": 6,
+  "feature_sets": {
+    "LR_A": [
+      "hour",
+      "weekday",
+      "history_7d",
+      "history_28d",
+      "prior_fraction_28d",
+      "daytype_hour_rate_28d"
+    ],
+    "LR_B": [
+      "hour",
+      "weekday",
+      "history_7d",
+      "history_28d",
+      "prior_fraction_28d",
+      "daytype_hour_rate_28d",
+      "same_weekday_hour_rate_56d",
+      "same_weekday_hour_observations_56d"
+    ],
+    "LR_C": [
+      "hour",
+      "weekday",
+      "history_7d",
+      "history_28d",
+      "prior_fraction_28d",
+      "daytype_hour_rate_28d",
+      "same_weekday_hour_rate_56d",
+      "same_weekday_hour_observations_56d",
+      "same_weekday_hour_mean_steps_56d",
+      "mean_steps_7d",
+      "mean_hr_7d",
+      "mean_resting_hr_7d",
+      "mean_hrv_7d",
+      "mean_sleep_hours_7d",
+      "mean_steps_28d",
+      "mean_hr_28d",
+      "mean_resting_hr_28d",
+      "mean_hrv_28d",
+      "mean_sleep_hours_28d",
+      "sd_steps_14d",
+      "sd_hr_14d",
+      "sd_resting_hr_14d",
+      "sd_hrv_14d",
+      "sd_sleep_hours_14d"
+    ],
+    "HGB_A": [
+      "hour",
+      "weekday",
+      "history_7d",
+      "history_28d",
+      "prior_fraction_28d",
+      "daytype_hour_rate_28d"
+    ],
+    "HGB_B": [
+      "hour",
+      "weekday",
+      "history_7d",
+      "history_28d",
+      "prior_fraction_28d",
+      "daytype_hour_rate_28d",
+      "same_weekday_hour_rate_56d",
+      "same_weekday_hour_observations_56d"
+    ],
+    "HGB_C": [
+      "hour",
+      "weekday",
+      "history_7d",
+      "history_28d",
+      "prior_fraction_28d",
+      "daytype_hour_rate_28d",
+      "same_weekday_hour_rate_56d",
+      "same_weekday_hour_observations_56d",
+      "same_weekday_hour_mean_steps_56d",
+      "mean_steps_7d",
+      "mean_hr_7d",
+      "mean_resting_hr_7d",
+      "mean_hrv_7d",
+      "mean_sleep_hours_7d",
+      "mean_steps_28d",
+      "mean_hr_28d",
+      "mean_resting_hr_28d",
+      "mean_hrv_28d",
+      "mean_sleep_hours_28d",
+      "sd_steps_14d",
+      "sd_hr_14d",
+      "sd_resting_hr_14d",
+      "sd_hrv_14d",
+      "sd_sleep_hours_14d"
+    ]
+  },
+  "test_rows_scored": 0,
+  "saved_model_max_probability_differences": {
+    "LR_A": 0.0,
+    "LR_B": 0.0,
+    "LR_C": 0.0,
+    "HGB_A": 0.0,
+    "HGB_B": 0.0,
+    "HGB_C": 0.0
+  },
+  "feature_csv_sha256": "d4d46bdf569413c999153d13d2d749797aaf76988315997b3c4db0f1cd1c720e"
+}

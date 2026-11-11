@@ -1,0 +1,5 @@
+algorithm,comparison,before,after,AP_change,AP_change_bootstrap_2.5pct,AP_change_bootstrap_97.5pct,participants_AP_higher,participants_AP_lower,participants_AP_tied,participants_AP_undefined,top3_hit_change
+LR,Added weekday routine,LR_A,LR_B,0.014318651808454319,0.008071246201872476,0.0230311085885503,37,19,0,6,7
+LR,Added wearables,LR_B,LR_C,-0.005564890804515665,-0.01644412698336162,0.005030756378354409,40,16,0,6,-1
+HGB,Added weekday routine,HGB_A,HGB_B,0.009397078347083587,0.0006438035555501709,0.02028300856712122,37,19,0,6,9
+HGB,Added wearables,HGB_B,HGB_C,0.008251790717597407,-0.003490604704772794,0.024892596085500446,35,21,0,6,-1
