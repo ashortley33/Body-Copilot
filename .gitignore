@@ -1,0 +1,11 @@
+# Data and generated participant-level artifacts stay outside source control.
+**/data/
+**/artifacts/
+**/__pycache__/
+*.pyc
+*.pkl
+*.jsonl
+*.zip
+.venv/
+.env
+.env.*
