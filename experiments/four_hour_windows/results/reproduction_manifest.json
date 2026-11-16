@@ -1,0 +1,26 @@
+{
+  "task": "Conditional four-hour activity overlap; not session start or daily occurrence accuracy.",
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.3.2",
+    "scikit-learn": "1.7.2"
+  },
+  "source_sha256": {
+    "01_daily_original.csv": "c9a1b1f173390985652a2723a902a885d95b8fc838f353e9c362fe7cf90ab6f0",
+    "03_hourly_original.csv": "99ecc8e2e0a5d7cfd766de835e97aef62b08d1ff767a73185f2d14fed0aed8fd"
+  },
+  "dates": {
+    "first": "2021-06-28",
+    "split": "2021-09-18",
+    "last": "2022-01-21"
+  },
+  "status": "Exploratory reproduction of previously examined dates.",
+  "training": "All strictly earlier eligible workout days; up to56 days of causal personal feature history.",
+  "code_sha256": {
+    "model.py": "2e7ef80cba01fd4250ac8629f9f4a47dbfab6679eb3147fc8ae27428ce183130",
+    "prepare.py": "dadc9172ada9e73312ad4ef5e49c938c462e5967b0d340064cc2d593a9e4afd1",
+    "run.py": "77cb8eb390ece18ca09c603a91767e350a2f360e29bd8adb5cad0aace3d822ab",
+    "test_model.py": "dfdaa46f46ab93c2502997e58100d32c8b074d47cbfbf6ad93724beeafb74c13"
+  }
+}

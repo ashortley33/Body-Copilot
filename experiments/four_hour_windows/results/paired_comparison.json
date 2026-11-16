@@ -1,0 +1,20 @@
+{
+  "workout_days_expanding": {
+    "new_correct_old_wrong": 13,
+    "new_wrong_old_correct": 17,
+    "difference": -0.022727272727272728,
+    "participant_bootstrap_95pct_interval": [
+      -0.07093465045592706,
+      0.030864197530864196
+    ]
+  },
+  "personal_hour_habit": {
+    "new_correct_old_wrong": 16,
+    "new_wrong_old_correct": 19,
+    "difference": -0.017045454545454544,
+    "participant_bootstrap_95pct_interval": [
+      -0.08046440489432703,
+      0.06611943642337945
+    ]
+  }
+}
