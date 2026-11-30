@@ -1,0 +1,13 @@
+{
+  "total": 4825,
+  "known": 2126,
+  "correct_day": 1711,
+  "true_positive": 1394,
+  "true_negative": 317,
+  "false_positive": 18,
+  "false_negative": 397,
+  "workout_days": 1791,
+  "both_right": 1130,
+  "ungated_hits": 1378,
+  "issued": 3349
+}
