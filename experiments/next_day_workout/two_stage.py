@@ -1,4 +1,4 @@
-"""Forecast workout occurrence and, on predicted positives, a four-hour window."""
+"""Forecast a recorded workout, a three-hour window and one hour within it."""
 import argparse
 import json
 from pathlib import Path
@@ -9,10 +9,19 @@ from numpy.lib.stride_tricks import sliding_window_view
 from next_day import predict as predict_day
 
 HERE = Path(__file__).resolve().parent
+WINDOW_HOURS = 3
 
 
-def best_window(probabilities):
-    return sliding_window_view(probabilities, 4, axis=-1).sum(axis=-1).argmax(axis=-1)
+def select_window(probabilities):
+    """Select the highest-sum window, then its top hour; earliest ties win."""
+    scores = np.asarray(probabilities)
+    if scores.shape[-1] != 24 or not np.isfinite(scores).all():
+        raise ValueError("Expected 24 finite hourly scores per forecast.")
+    windows = sliding_window_view(scores, WINDOW_HOURS, axis=-1)
+    start = windows.sum(axis=-1).argmax(axis=-1)
+    hours = start[..., None] + np.arange(WINDOW_HOURS)
+    selected = np.take_along_axis(scores, hours, axis=-1)
+    return start, start + selected.argmax(axis=-1)
 
 
 def forecast(date, history, model_dir=HERE):
@@ -32,7 +41,7 @@ def forecast(date, history, model_dir=HERE):
             past[dates.get_loc(day)] = y
             daily[str(day.date())] = 1 if (y == 1).any() else (0 if np.isfinite(y).all() else None)
     result = predict_day(model_dir/"model.joblib", str(date.date()), daily)
-    result.update(window_start=None, window_end_exclusive=None)
+    result.update(window_start=None, window_end_exclusive=None, recommended_hour=None)
     if result["prediction"] == "no":
         return result
     x = {}
@@ -60,8 +69,9 @@ def forecast(date, history, model_dir=HERE):
         x[f"lag_{lag}d_known"] = np.isfinite(past[-lag]).astype(float)
     model=joblib.load(model_dir/"previous_day_plus_routine_context.joblib")
     rows=pd.DataFrame(x,index=range(24)).loc[:,model.feature_names_in_].astype("float32")
-    start=int(best_window(model.predict_proba(rows)[:,1]))
-    result.update(window_start=start,window_end_exclusive=start+4)
+    start, hour = select_window(model.predict_proba(rows)[:, 1])
+    result.update(window_start=int(start), window_end_exclusive=int(start) + WINDOW_HOURS,
+                  recommended_hour=int(hour))
     return result
 
 
@@ -77,12 +87,15 @@ def evaluate(day_file,hour_file,out):
     if not np.array_equal(label, days.label.to_numpy(),equal_nan=True):
         raise ValueError("Outcome definitions differ across models.")
     gate=days.daily_classifier_yes.eq(1).to_numpy()
-    start=best_window(grid.to_numpy())
-    outcome=sliding_window_view(y,4,axis=1)[np.arange(len(y)),start]
+    start, recommended = select_window(grid.to_numpy())
+    day_index = np.arange(len(y))
+    outcome = sliding_window_view(y, WINDOW_HOURS, axis=1)[day_index, start]
     hit=np.where((outcome==1).any(axis=1),1.,np.where(np.isfinite(outcome).all(axis=1),0.,np.nan))
     result=days[["label","daily_classifier","daily_classifier_yes"]].copy()
     result["window_start"]=pd.array(np.where(gate,start,np.nan),dtype="Int64")
-    result["window_end_exclusive"]=result.window_start+4
+    result["window_end_exclusive"] = result.window_start + WINDOW_HOURS
+    result["recommended_hour"] = pd.array(np.where(gate, recommended, np.nan), dtype="Int64")
+    result["recommended_hour_hit"] = np.where(gate, y[day_index, recommended], np.nan)
     result["window_hit"]=np.where(gate,hit,np.nan)
     out.mkdir(parents=True,exist_ok=True)
     result.to_csv(out/"forecasts.csv")
@@ -90,7 +103,9 @@ def evaluate(day_file,hour_file,out):
         true_positive=int((gate & (label==1)).sum()),true_negative=int((~gate & (label==0)).sum()),
         false_positive=int((gate & (label==0)).sum()),false_negative=int((~gate & (label==1)).sum()),
         workout_days=int((label==1).sum()),both_right=int((gate & (hit==1)).sum()),
-        ungated_hits=int((hit==1).sum()),issued=int(gate.sum()))
+        ungated_hits=int((hit==1).sum()),issued=int(gate.sum()),
+        recommended_hour_hits=int((gate & (y[day_index, recommended] == 1)).sum()),
+        unknown_windows_on_flagged_workouts=int((gate & (label == 1) & ~np.isfinite(hit)).sum()))
     (out/"counts.json").write_text(json.dumps(counts,indent=2))
     print(json.dumps(counts))
 
