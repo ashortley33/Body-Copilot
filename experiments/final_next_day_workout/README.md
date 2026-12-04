@@ -4,6 +4,8 @@ This release predicts whether to recommend a workout time tomorrow. When the dai
 
 ## Model architecture
 
+[Follow a prediction through both models in two GitHub-rendered diagrams](architecture/FITTED_TREES.md).
+
 The fitted daily ensemble has 100 trees with 9 leaves each. The hourly ensemble reuses the same 120 trees with 15 leaves each for all 24 candidate hours. These diagrams show actual split thresholds and leaf scores for a synthetic routine.
 
 ![Daily classifier with fitted trees and a worked example](architecture/Model_1_Fitted_Trees.svg)
