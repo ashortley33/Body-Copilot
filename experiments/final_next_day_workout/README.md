@@ -4,6 +4,14 @@ This release predicts whether to recommend a workout time tomorrow. When the dai
 
 ## Model architecture
 
+The fitted daily ensemble has 100 trees with 9 leaves each. The hourly ensemble reuses the same 120 trees with 15 leaves each for all 24 candidate hours. These diagrams show actual split thresholds and leaf scores for a synthetic routine.
+
+![Daily classifier with fitted trees and a worked example](architecture/Model_1_Fitted_Trees.svg)
+
+![Hourly classifier with fitted trees and a worked example](architecture/Model_2_Fitted_Trees.svg)
+
+### Reminder workflow
+
 ![Model 1 uses 13 history features to estimate tomorrow's workout probability and decide whether to send a reminder.](architecture/Model_1_Workout_Day.png)
 
 ![Model 2 scores 24 hours, selects a three-hour window, and chooses its best hour.](architecture/Model_2_Workout_Time.png)
