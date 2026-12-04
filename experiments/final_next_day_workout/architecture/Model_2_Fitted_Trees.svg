@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1080" viewBox="0 0 1800 1080">
+<rect width="100%" height="100%" fill="white"/>
+<text x="58" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#006D61">BODY COPILOT   /   MODEL 2</text>
+<text x="55" y="135" font-family="Segoe UI, Arial, sans-serif" font-size="62" font-weight="700" text-anchor="start" fill="#162D42">Inside the workout-hour classifier</text>
+<text x="58" y="194" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="400" text-anchor="start" fill="#425972">120 boosted regression trees   •   15 leaves per fitted tree   •   learning rate 0.08   •   minimum 75 training rows per leaf</text>
+<line x1="58" y1="224" x2="1740" y2="224" stroke="#BECCD4" stroke-width="3"/>
+<text x="58" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#162D42">Input</text>
+<text x="365" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#162D42">One feature row goes through every tree</text>
+<text x="1330" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#162D42">Add the leaf scores</text>
+<rect x="58" y="305" width="276" height="277" rx="13" fill="#F2F6F8" stroke="#BECCD4" stroke-width="2"/>
+<text x="77" y="360" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#006D61">97 features per hour</text>
+<text x="77" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#162D42">24 rows for tomorrow</text>
+<text x="77" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#162D42">Candidate hour, weekday,</text>
+<text x="77" y="492" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#162D42">yesterday’s 24 hours</text>
+<text x="77" y="536" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#162D42">and historical routines.</text>
+<text x="345" y="453" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#006D61">→</text>
+<rect x="367" y="305" width="265" height="277" rx="13" fill="white" stroke="#BECCD4" stroke-width="2"/>
+<text x="499" y="345" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#162D42">Tree 1</text>
+<line x1="477.59375" y1="367.0" x2="416.86607142857144" y2="394.4" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="477.59375" y1="367.0" x2="538.3214285714286" y2="394.4" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="416.86607142857144" y1="394.4" x2="394.9642857142857" y2="421.8" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="416.86607142857144" y1="394.4" x2="438.7678571428571" y2="421.8" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="394.9642857142857" y1="421.8" x2="387.0" y2="449.2" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="394.9642857142857" y1="421.8" x2="402.92857142857144" y2="449.2" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="438.7678571428571" y1="421.8" x2="426.82142857142856" y2="449.2" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="438.7678571428571" y1="421.8" x2="450.7142857142857" y2="449.2" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="426.82142857142856" y1="449.2" x2="418.85714285714283" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="426.82142857142856" y1="449.2" x2="434.7857142857143" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="538.3214285714286" y1="394.4" x2="500.4910714285714" y2="421.8" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="538.3214285714286" y1="394.4" x2="576.1517857142858" y2="421.8" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="500.4910714285714" y1="421.8" x2="478.58928571428567" y2="449.2" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="500.4910714285714" y1="421.8" x2="522.3928571428571" y2="449.2" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="478.58928571428567" y1="449.2" x2="466.6428571428571" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="478.58928571428567" y1="449.2" x2="490.5357142857143" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="490.5357142857143" y1="476.6" x2="482.57142857142856" y2="504.0" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="490.5357142857143" y1="476.6" x2="498.5" y2="504.0" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="522.3928571428571" y1="449.2" x2="514.4285714285714" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="522.3928571428571" y1="449.2" x2="530.3571428571429" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="576.1517857142858" y1="421.8" x2="554.25" y2="449.2" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="576.1517857142858" y1="421.8" x2="598.0535714285714" y2="449.2" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="554.25" y1="449.2" x2="546.2857142857142" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="554.25" y1="449.2" x2="562.2142857142858" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="598.0535714285714" y1="449.2" x2="586.1071428571429" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="598.0535714285714" y1="449.2" x2="610.0" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="586.1071428571429" y1="476.6" x2="578.1428571428571" y2="504.0" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="586.1071428571429" y1="476.6" x2="594.0714285714286" y2="504.0" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="477.59375" y1="367.0" x2="538.3214285714286" y2="394.4" stroke="#008574" stroke-width="5"/>
+<line x1="538.3214285714286" y1="394.4" x2="500.4910714285714" y2="421.8" stroke="#008574" stroke-width="5"/>
+<line x1="500.4910714285714" y1="421.8" x2="478.58928571428567" y2="449.2" stroke="#008574" stroke-width="5"/>
+<line x1="478.58928571428567" y1="449.2" x2="490.5357142857143" y2="476.6" stroke="#008574" stroke-width="5"/>
+<line x1="490.5357142857143" y1="476.6" x2="498.5" y2="504.0" stroke="#008574" stroke-width="5"/>
+<circle cx="387.0" cy="449.2" r="3" fill="#889CA9"/>
+<circle cx="402.92857142857144" cy="449.2" r="3" fill="#889CA9"/>
+<circle cx="394.9642857142857" cy="421.8" r="3" fill="#889CA9"/>
+<circle cx="418.85714285714283" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="434.7857142857143" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="426.82142857142856" cy="449.2" r="3" fill="#889CA9"/>
+<circle cx="450.7142857142857" cy="449.2" r="3" fill="#889CA9"/>
+<circle cx="438.7678571428571" cy="421.8" r="3" fill="#889CA9"/>
+<circle cx="416.86607142857144" cy="394.4" r="3" fill="#889CA9"/>
+<circle cx="466.6428571428571" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="482.57142857142856" cy="504.0" r="3" fill="#889CA9"/>
+<circle cx="498.5" cy="504.0" r="5" fill="#008574"/>
+<circle cx="490.5357142857143" cy="476.6" r="5" fill="#008574"/>
+<circle cx="478.58928571428567" cy="449.2" r="5" fill="#008574"/>
+<circle cx="514.4285714285714" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="530.3571428571429" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="522.3928571428571" cy="449.2" r="3" fill="#889CA9"/>
+<circle cx="500.4910714285714" cy="421.8" r="5" fill="#008574"/>
+<circle cx="546.2857142857142" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="562.2142857142858" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="554.25" cy="449.2" r="3" fill="#889CA9"/>
+<circle cx="578.1428571428571" cy="504.0" r="3" fill="#889CA9"/>
+<circle cx="594.0714285714286" cy="504.0" r="3" fill="#889CA9"/>
+<circle cx="586.1071428571429" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="610.0" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="598.0535714285714" cy="449.2" r="3" fill="#889CA9"/>
+<circle cx="576.1517857142858" cy="421.8" r="3" fill="#889CA9"/>
+<circle cx="538.3214285714286" cy="394.4" r="5" fill="#008574"/>
+<circle cx="477.59375" cy="367.0" r="5" fill="#008574"/>
+<circle cx="498.5" cy="504.0" r="7" fill="#006D61"/>
+<text x="499" y="552" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#006D61">Leaf  +0.3378</text>
+<rect x="666" y="305" width="265" height="277" rx="13" fill="white" stroke="#BECCD4" stroke-width="2"/>
+<text x="798" y="345" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#162D42">Tree 2</text>
+<line x1="778.5848214285714" y1="367.0" x2="717.8571428571429" y2="394.4" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="778.5848214285714" y1="367.0" x2="839.3125" y2="394.4" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="717.8571428571429" y1="394.4" x2="693.9642857142858" y2="421.8" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="717.8571428571429" y1="394.4" x2="741.75" y2="421.8" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="693.9642857142858" y1="421.8" x2="686.0" y2="449.2" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="693.9642857142858" y1="421.8" x2="701.9285714285714" y2="449.2" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="741.75" y1="421.8" x2="725.8214285714287" y2="449.2" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="741.75" y1="421.8" x2="757.6785714285713" y2="449.2" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="725.8214285714287" y1="449.2" x2="717.8571428571429" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="725.8214285714287" y1="449.2" x2="733.7857142857143" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="757.6785714285713" y1="449.2" x2="749.7142857142857" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="757.6785714285713" y1="449.2" x2="765.6428571428571" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="839.3125" y1="394.4" x2="795.5089285714286" y2="421.8" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="839.3125" y1="394.4" x2="883.1160714285713" y2="421.8" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="795.5089285714286" y1="421.8" x2="781.5714285714286" y2="449.2" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="795.5089285714286" y1="421.8" x2="809.4464285714286" y2="449.2" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="809.4464285714286" y1="449.2" x2="797.5" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="809.4464285714286" y1="449.2" x2="821.3928571428571" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="821.3928571428571" y1="476.6" x2="813.4285714285714" y2="504.0" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="821.3928571428571" y1="476.6" x2="829.3571428571429" y2="504.0" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="883.1160714285713" y1="421.8" x2="865.1964285714286" y2="449.2" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="883.1160714285713" y1="421.8" x2="901.0357142857142" y2="449.2" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="865.1964285714286" y1="449.2" x2="853.25" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="865.1964285714286" y1="449.2" x2="877.1428571428571" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="853.25" y1="476.6" x2="845.2857142857142" y2="504.0" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="853.25" y1="476.6" x2="861.2142857142858" y2="504.0" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="901.0357142857142" y1="449.2" x2="893.0714285714286" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="901.0357142857142" y1="449.2" x2="909.0" y2="476.6" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="778.5848214285714" y1="367.0" x2="839.3125" y2="394.4" stroke="#008574" stroke-width="5"/>
+<line x1="839.3125" y1="394.4" x2="795.5089285714286" y2="421.8" stroke="#008574" stroke-width="5"/>
+<line x1="795.5089285714286" y1="421.8" x2="809.4464285714286" y2="449.2" stroke="#008574" stroke-width="5"/>
+<line x1="809.4464285714286" y1="449.2" x2="821.3928571428571" y2="476.6" stroke="#008574" stroke-width="5"/>
+<line x1="821.3928571428571" y1="476.6" x2="813.4285714285714" y2="504.0" stroke="#008574" stroke-width="5"/>
+<circle cx="686.0" cy="449.2" r="3" fill="#889CA9"/>
+<circle cx="701.9285714285714" cy="449.2" r="3" fill="#889CA9"/>
+<circle cx="693.9642857142858" cy="421.8" r="3" fill="#889CA9"/>
+<circle cx="717.8571428571429" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="733.7857142857143" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="725.8214285714287" cy="449.2" r="3" fill="#889CA9"/>
+<circle cx="749.7142857142857" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="765.6428571428571" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="757.6785714285713" cy="449.2" r="3" fill="#889CA9"/>
+<circle cx="741.75" cy="421.8" r="3" fill="#889CA9"/>
+<circle cx="717.8571428571429" cy="394.4" r="3" fill="#889CA9"/>
+<circle cx="781.5714285714286" cy="449.2" r="3" fill="#889CA9"/>
+<circle cx="797.5" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="813.4285714285714" cy="504.0" r="5" fill="#008574"/>
+<circle cx="829.3571428571429" cy="504.0" r="3" fill="#889CA9"/>
+<circle cx="821.3928571428571" cy="476.6" r="5" fill="#008574"/>
+<circle cx="809.4464285714286" cy="449.2" r="5" fill="#008574"/>
+<circle cx="795.5089285714286" cy="421.8" r="5" fill="#008574"/>
+<circle cx="845.2857142857142" cy="504.0" r="3" fill="#889CA9"/>
+<circle cx="861.2142857142858" cy="504.0" r="3" fill="#889CA9"/>
+<circle cx="853.25" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="877.1428571428571" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="865.1964285714286" cy="449.2" r="3" fill="#889CA9"/>
+<circle cx="893.0714285714286" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="909.0" cy="476.6" r="3" fill="#889CA9"/>
+<circle cx="901.0357142857142" cy="449.2" r="3" fill="#889CA9"/>
+<circle cx="883.1160714285713" cy="421.8" r="3" fill="#889CA9"/>
+<circle cx="839.3125" cy="394.4" r="5" fill="#008574"/>
+<circle cx="778.5848214285714" cy="367.0" r="5" fill="#008574"/>
+<circle cx="813.4285714285714" cy="504.0" r="7" fill="#006D61"/>
+<text x="798" y="552" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#006D61">Leaf  +0.1880</text>
+<rect x="1020" y="305" width="265" height="277" rx="13" fill="white" stroke="#BECCD4" stroke-width="2"/>
+<text x="1152" y="345" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#162D42">Tree 120</text>
+<line x1="1220.751953125" y1="367.0" x2="1190.4503348214284" y2="384.125" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1220.751953125" y1="367.0" x2="1251.0535714285716" y2="384.125" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1190.4503348214284" y1="384.125" x2="1165.6863839285713" y2="401.25" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1190.4503348214284" y1="384.125" x2="1215.2142857142858" y2="401.25" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1165.6863839285713" y1="401.25" x2="1132.0870535714284" y2="418.375" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1165.6863839285713" y1="401.25" x2="1199.2857142857142" y2="418.375" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1132.0870535714284" y1="418.375" x2="1098.736607142857" y2="435.5" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1132.0870535714284" y1="418.375" x2="1165.4375" y2="435.5" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1098.736607142857" y1="435.5" x2="1077.830357142857" y2="452.625" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1098.736607142857" y1="435.5" x2="1119.642857142857" y2="452.625" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1077.830357142857" y1="452.625" x2="1059.9107142857142" y2="469.75" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1077.830357142857" y1="452.625" x2="1095.75" y2="469.75" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1059.9107142857142" y1="469.75" x2="1047.9642857142858" y2="486.875" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1059.9107142857142" y1="469.75" x2="1071.857142857143" y2="486.875" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1047.9642857142858" y1="486.875" x2="1040.0" y2="504.0" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1047.9642857142858" y1="486.875" x2="1055.9285714285713" y2="504.0" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1095.75" y1="469.75" x2="1087.7857142857142" y2="486.875" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1095.75" y1="469.75" x2="1103.7142857142858" y2="486.875" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1165.4375" y1="435.5" x2="1147.5178571428573" y2="452.625" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1165.4375" y1="435.5" x2="1183.357142857143" y2="452.625" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1147.5178571428573" y1="452.625" x2="1135.5714285714287" y2="469.75" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1147.5178571428573" y1="452.625" x2="1159.4642857142858" y2="469.75" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1159.4642857142858" y1="469.75" x2="1151.5" y2="486.875" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1159.4642857142858" y1="469.75" x2="1167.4285714285713" y2="486.875" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1251.0535714285716" y1="384.125" x2="1239.107142857143" y2="401.25" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1251.0535714285716" y1="384.125" x2="1263.0" y2="401.25" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1239.107142857143" y1="401.25" x2="1231.142857142857" y2="418.375" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1239.107142857143" y1="401.25" x2="1247.0714285714287" y2="418.375" stroke="#A4B4BF" stroke-width="2"/>
+<line x1="1220.751953125" y1="367.0" x2="1251.0535714285716" y2="384.125" stroke="#008574" stroke-width="5"/>
+<line x1="1251.0535714285716" y1="384.125" x2="1263.0" y2="401.25" stroke="#008574" stroke-width="5"/>
+<circle cx="1040.0" cy="504.0" r="3" fill="#889CA9"/>
+<circle cx="1055.9285714285713" cy="504.0" r="3" fill="#889CA9"/>
+<circle cx="1047.9642857142858" cy="486.875" r="3" fill="#889CA9"/>
+<circle cx="1071.857142857143" cy="486.875" r="3" fill="#889CA9"/>
+<circle cx="1059.9107142857142" cy="469.75" r="3" fill="#889CA9"/>
+<circle cx="1087.7857142857142" cy="486.875" r="3" fill="#889CA9"/>
+<circle cx="1103.7142857142858" cy="486.875" r="3" fill="#889CA9"/>
+<circle cx="1095.75" cy="469.75" r="3" fill="#889CA9"/>
+<circle cx="1077.830357142857" cy="452.625" r="3" fill="#889CA9"/>
+<circle cx="1119.642857142857" cy="452.625" r="3" fill="#889CA9"/>
+<circle cx="1098.736607142857" cy="435.5" r="3" fill="#889CA9"/>
+<circle cx="1135.5714285714287" cy="469.75" r="3" fill="#889CA9"/>
+<circle cx="1151.5" cy="486.875" r="3" fill="#889CA9"/>
+<circle cx="1167.4285714285713" cy="486.875" r="3" fill="#889CA9"/>
+<circle cx="1159.4642857142858" cy="469.75" r="3" fill="#889CA9"/>
+<circle cx="1147.5178571428573" cy="452.625" r="3" fill="#889CA9"/>
+<circle cx="1183.357142857143" cy="452.625" r="3" fill="#889CA9"/>
+<circle cx="1165.4375" cy="435.5" r="3" fill="#889CA9"/>
+<circle cx="1132.0870535714284" cy="418.375" r="3" fill="#889CA9"/>
+<circle cx="1199.2857142857142" cy="418.375" r="3" fill="#889CA9"/>
+<circle cx="1165.6863839285713" cy="401.25" r="3" fill="#889CA9"/>
+<circle cx="1215.2142857142858" cy="401.25" r="3" fill="#889CA9"/>
+<circle cx="1190.4503348214284" cy="384.125" r="3" fill="#889CA9"/>
+<circle cx="1231.142857142857" cy="418.375" r="3" fill="#889CA9"/>
+<circle cx="1247.0714285714287" cy="418.375" r="3" fill="#889CA9"/>
+<circle cx="1239.107142857143" cy="401.25" r="3" fill="#889CA9"/>
+<circle cx="1263.0" cy="401.25" r="5" fill="#008574"/>
+<circle cx="1251.0535714285716" cy="384.125" r="5" fill="#008574"/>
+<circle cx="1220.751953125" cy="367.0" r="5" fill="#008574"/>
+<circle cx="1263.0" cy="401.25" r="7" fill="#006D61"/>
+<text x="1152" y="552" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#006D61">Leaf  +0.0002</text>
+<text x="646" y="454" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#006D61">+</text>
+<text x="975" y="454" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#425972">···</text>
+<text x="1305" y="453" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#006D61">→</text>
+<rect x="1330" y="305" width="410" height="277" rx="13" fill="#E6F4EF" stroke="#94C8B9" stroke-width="2"/>
+<text x="1353" y="355" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#162D42">Starting log-odds   -2.496</text>
+<text x="1353" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#162D42">All 120 leaves       +2.297</text>
+<text x="1353" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#162D42">Final log-odds       -0.199</text>
+<line x1="1353" y1="474" x2="1717" y2="474" stroke="#94C8B9" stroke-width="2"/>
+<text x="1353" y="520" font-family="Segoe UI, Arial, sans-serif" font-size="33" font-weight="700" text-anchor="start" fill="#006D61">Sigmoid  →  45.0%</text>
+<text x="1353" y="556" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#425972">Probability of a workout at 5 p.m.</text>
+<text x="58" y="641" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#162D42">Follow the highlighted path through Tree 1</text>
+<text x="58" y="682" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#425972">Synthetic example — eight weeks of workouts on Monday, Wednesday and Friday at 5 p.m. Forecasting the next Monday.</text>
+<rect x="58.0" y="715" width="258.6666666666667" height="122" rx="13" fill="white" stroke="#BECCD4" stroke-width="2"/>
+<text x="187.33333333333334" y="751" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#162D42">28-day rate</text>
+<text x="187.33333333333334" y="777" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#162D42">at this hour</text>
+<text x="187.33333333333334" y="815" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#006D61">0.371 &gt; 0.217</text>
+<text x="329.6666666666667" y="786" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#006D61">→</text>
+<rect x="342.6666666666667" y="715" width="258.6666666666667" height="122" rx="13" fill="white" stroke="#BECCD4" stroke-width="2"/>
+<text x="472.0" y="751" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#162D42">7-day rate</text>
+<text x="472.0" y="777" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#162D42">at nearby hours</text>
+<text x="472.0" y="815" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#006D61">0.125 ≤ 0.356</text>
+<text x="614.3333333333334" y="786" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#006D61">→</text>
+<rect x="627.3333333333334" y="715" width="258.6666666666667" height="122" rx="13" fill="white" stroke="#BECCD4" stroke-width="2"/>
+<text x="756.6666666666667" y="751" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#162D42">Yesterday’s</text>
+<text x="756.6666666666667" y="777" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#162D42">5 p.m. workout</text>
+<text x="756.6666666666667" y="815" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#006D61">0.000 ≤ 0.500</text>
+<text x="899.0" y="786" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#006D61">→</text>
+<rect x="912.0" y="715" width="258.6666666666667" height="122" rx="13" fill="white" stroke="#BECCD4" stroke-width="2"/>
+<text x="1041.3333333333333" y="751" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#162D42">7-day rate</text>
+<text x="1041.3333333333333" y="777" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#162D42">at nearby hours</text>
+<text x="1041.3333333333333" y="815" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#006D61">0.125 &gt; 0.087</text>
+<text x="1183.6666666666667" y="786" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#006D61">→</text>
+<rect x="1196.6666666666667" y="715" width="258.6666666666667" height="122" rx="13" fill="white" stroke="#BECCD4" stroke-width="2"/>
+<text x="1326.0" y="751" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#162D42">Same weekday</text>
+<text x="1326.0" y="777" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#162D42">and hour rate</text>
+<text x="1326.0" y="815" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#006D61">0.635 &gt; 0.217</text>
+<text x="1468.3333333333335" y="786" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#006D61">→</text>
+<rect x="1481.3333333333335" y="715" width="258.6666666666667" height="122" rx="13" fill="#E6F4EF" stroke="#94C8B9" stroke-width="2"/>
+<text x="1610.6666666666667" y="766" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#006D61">Leaf contribution</text>
+<text x="1610.6666666666667" y="809" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="#006D61">+0.3378</text>
+<rect x="58" y="867" width="1682" height="96" rx="13" fill="#163A4C" stroke="#163A4C" stroke-width="2"/>
+<text x="85" y="908" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#93DFCB">Timing decision</text>
+<text x="85" y="944" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="white">Score all 24 hours with these same 120 trees. The largest three-hour sum is 4–7 p.m.. Its peak is 5–6 p.m.</text>
+<text x="58" y="1008" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" fill="#425972">Training builds trees in sequence to reduce binary log loss. At prediction time, each tree supplies one learning-rate-adjusted leaf score.</text>
+<text x="58" y="1044" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#425972">Teal marks the example’s path. Tree shapes, split thresholds and leaf values come from the fitted model. Display values are rounded.</text>
+</svg>
