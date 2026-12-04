@@ -1,5 +1,7 @@
 # Body Copilot
 
+- [Final two-stage next-day reminder model and architecture diagrams](experiments/final_next_day_workout/README.md) includes model code, wear-based rest labeling, and evaluation on 4,025 labeled days.
+
 - [Shared recorded-start baseline](Body_Copilot_GitHub_Starter/README.md): the existing team notebook and saved models.
 - [Four-hour workout-window experiment](experiments/four_hour_windows/README.md): runnable preparation and daily retraining from the original LifeSnaps CSVs, with the latest conditional timing comparison.
 

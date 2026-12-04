@@ -1,0 +1,64 @@
+{
+  "previous_frozen_on_revised_labels": {
+    "days": 4025,
+    "workouts": 1791,
+    "tp": 1394,
+    "fp": 1196,
+    "tn": 1038,
+    "fn": 397,
+    "timed": 1085,
+    "f1": 0.6363843871262269,
+    "accuracy": 0.604223602484472,
+    "balanced_accuracy": 0.621486773367484,
+    "precision": 0.5382239382239382,
+    "recall": 0.7783361250697934,
+    "reminder_hit": 0.4189189189189189,
+    "conditional_window": 0.7783357245337159,
+    "conditional_hour": 0.6111908177905309,
+    "all_workout_coverage": 0.6058068118369626,
+    "overall": 0.5274534161490684,
+    "timed_reminder_f1": 0.4953207030358366
+  },
+  "final_on_revised_labels": {
+    "days": 4025,
+    "workouts": 1791,
+    "tp": 1342,
+    "fp": 380,
+    "tn": 1854,
+    "fn": 449,
+    "timed": 1039,
+    "f1": 0.7640193566752064,
+    "accuracy": 0.7940372670807453,
+    "balanced_accuracy": 0.7896017939093658,
+    "precision": 0.7793263646922184,
+    "recall": 0.7493020658849805,
+    "reminder_hit": 0.6033681765389083,
+    "conditional_window": 0.7742175856929955,
+    "conditional_hour": 0.6080476900149031,
+    "all_workout_coverage": 0.5801228364042434,
+    "overall": 0.7187577639751552,
+    "timed_reminder_f1": 0.5915172217477939
+  },
+  "paired_difference_95": {
+    "daily_f1": [
+      0.05952495092103483,
+      0.2065021680639402
+    ],
+    "overall": [
+      0.08751049946657452,
+      0.30946292322982194
+    ],
+    "reminder_hit": [
+      0.07196115771536177,
+      0.3045041193672274
+    ],
+    "all_workout_coverage": [
+      -0.10697306937535841,
+      0.054815840796885874
+    ],
+    "timed_reminder_f1": [
+      0.04337765279493068,
+      0.15337800365626808
+    ]
+  }
+}

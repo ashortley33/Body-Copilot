@@ -1,0 +1,188 @@
+{
+  "input_hashes": {
+    "routine_hourly_development (5).parquet": "c2caea0852880fb4690d779a3fd559f4bda6bac831ad6f0707e5654be6a7c2db",
+    "openmhc_hourly_sensor_values_development (2).parquet": "31bb912e12822666b0e20c91a8267b8d3f74cca7dd6c7e979e1f9848f653bd90"
+  },
+  "hourly_rows": 923904,
+  "participants": 96,
+  "split_counts": {
+    "score": {
+      "days": 4825,
+      "people": 29,
+      "labeled": 4025,
+      "labeled_people": 24,
+      "workouts": 1791,
+      "original_rest": 335,
+      "inferred_rest": 1899,
+      "unknown": 800,
+      "start": "2022-01-06",
+      "end": "2022-09-11"
+    },
+    "threshold": {
+      "days": 4812,
+      "people": 35,
+      "labeled": 4113,
+      "labeled_people": 27,
+      "workouts": 1828,
+      "original_rest": 150,
+      "inferred_rest": 2135,
+      "unknown": 699,
+      "start": "2021-05-22",
+      "end": "2022-01-05"
+    },
+    "train": {
+      "days": 28859,
+      "people": 95,
+      "labeled": 23151,
+      "labeled_people": 94,
+      "workouts": 8937,
+      "original_rest": 690,
+      "inferred_rest": 13524,
+      "unknown": 5708,
+      "start": "2014-11-22",
+      "end": "2021-05-21"
+    }
+  },
+  "sklearn_version": "1.7.2",
+  "selection": {
+    "hourly_history": {
+      "workout_day_window": 0.6772428884026258
+    },
+    "hourly_history_sensors": {
+      "workout_day_window": 0.6712253829321663
+    },
+    "daily_history": {
+      "cutoff": 0.47419919537363536,
+      "average_precision": 0.7664553486047061,
+      "days": 4113,
+      "workouts": 1828,
+      "tp": 1313,
+      "fp": 587,
+      "tn": 1698,
+      "fn": 515,
+      "timed": 956,
+      "f1": 0.7043991416309013,
+      "accuracy": 0.7320690493557014,
+      "balanced_accuracy": 0.7306892778993436,
+      "precision": 0.6910526315789474,
+      "recall": 0.7182713347921226,
+      "reminder_hit": 0.5031578947368421,
+      "conditional_window": 0.7281035795887281,
+      "conditional_hour": 0.5308453922315308,
+      "all_workout_coverage": 0.5229759299781181,
+      "overall": 0.6452710916605884,
+      "timed_reminder_f1": 0.5128755364806867
+    },
+    "daily_history_sensors": {
+      "cutoff": 0.4304094211321545,
+      "average_precision": 0.7638023149118218,
+      "days": 4113,
+      "workouts": 1828,
+      "tp": 1380,
+      "fp": 683,
+      "tn": 1602,
+      "fn": 448,
+      "timed": 992,
+      "f1": 0.7093292212798766,
+      "accuracy": 0.725018234865062,
+      "balanced_accuracy": 0.7280087527352298,
+      "precision": 0.6689287445467765,
+      "recall": 0.7549234135667396,
+      "reminder_hit": 0.4808531265147843,
+      "conditional_window": 0.7188405797101449,
+      "conditional_hour": 0.5231884057971015,
+      "all_workout_coverage": 0.5426695842450766,
+      "overall": 0.6306831996109895,
+      "timed_reminder_f1": 0.5098946286301722
+    }
+  },
+  "day_variant": "history",
+  "hour_variant": "history",
+  "cutoff": 0.47419919537363536,
+  "test": {
+    "days": 4025,
+    "workouts": 1791,
+    "tp": 1342,
+    "fp": 380,
+    "tn": 1854,
+    "fn": 449,
+    "timed": 1039,
+    "f1": 0.7640193566752064,
+    "accuracy": 0.7940372670807453,
+    "balanced_accuracy": 0.7896017939093658,
+    "precision": 0.7793263646922184,
+    "recall": 0.7493020658849805,
+    "reminder_hit": 0.6033681765389083,
+    "conditional_window": 0.7742175856929955,
+    "conditional_hour": 0.6080476900149031,
+    "all_workout_coverage": 0.5801228364042434,
+    "overall": 0.7187577639751552,
+    "timed_reminder_f1": 0.5915172217477939,
+    "average_precision": 0.8418835846769164,
+    "roc_auc": 0.8583746095442897
+  },
+  "participant_bootstrap_95": {
+    "daily_f1": [
+      0.6289407320408984,
+      0.8456429595546411
+    ],
+    "conditional_window": [
+      0.6515288426433005,
+      0.8607803588164412
+    ],
+    "overall": [
+      0.6403149010553228,
+      0.7879833137850377
+    ],
+    "all_workout_coverage": [
+      0.3980207377645607,
+      0.7061594870013822
+    ],
+    "reminder_hit": [
+      0.45182718189975024,
+      0.7289914356629239
+    ]
+  },
+  "weekday_baseline": {
+    "days": 4025,
+    "workouts": 1791,
+    "tp": 1233,
+    "fp": 351,
+    "tn": 1883,
+    "fn": 558,
+    "timed": 965,
+    "f1": 0.7306666666666667,
+    "accuracy": 0.7741614906832298,
+    "balanced_accuracy": 0.7656624663154628,
+    "precision": 0.7784090909090909,
+    "recall": 0.6884422110552764,
+    "reminder_hit": 0.6092171717171717,
+    "conditional_window": 0.7826439578264396,
+    "conditional_hour": 0.6034063260340633,
+    "all_workout_coverage": 0.5388051367950866,
+    "overall": 0.7075776397515527,
+    "timed_reminder_f1": 0.5718518518518518
+  },
+  "weekday_cutoff": 0.5555555820465088,
+  "always_recommend": {
+    "days": 4025,
+    "workouts": 1791,
+    "tp": 1791,
+    "fp": 2234,
+    "tn": 0,
+    "fn": 0,
+    "timed": 1312,
+    "f1": 0.6158872077028886,
+    "accuracy": 0.44496894409937887,
+    "balanced_accuracy": 0.5,
+    "precision": 0.44496894409937887,
+    "recall": 1.0,
+    "reminder_hit": 0.32596273291925465,
+    "conditional_window": 0.7325516471245115,
+    "conditional_hour": 0.5471803461753211,
+    "all_workout_coverage": 0.7325516471245115,
+    "overall": 0.32596273291925465,
+    "timed_reminder_f1": 0.4511691884456671
+  },
+  "replay_checks": 10
+}
