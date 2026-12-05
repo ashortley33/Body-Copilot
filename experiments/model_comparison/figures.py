@@ -116,3 +116,36 @@ def posthoc(out, people, boot):
         f.tight_layout(rect=(0, .06, 1, .9))
         f.savefig(fig / f"posthoc_bootstrap_{stage.split()[0]}.png", dpi=200)
         plt.close(f)
+
+
+def overview(out):
+    """One chart per stage: post-hoc timed F1 with its 95% bootstrap interval, plus the CV mean."""
+    post = pd.read_csv(out / "posthoc_results.csv")
+    cv = pd.read_csv(out / "cv_summary.csv")
+    for stage, title in [("daily", "Model 1 (daily): which model decides best whether to remind?"),
+                         ("hourly", "Model 2 (hourly): which model picks the 3-hour window best?")]:
+        p = post[post.stage == stage].sort_values("timed_reminder_f1")
+        f, ax = plt.subplots(figsize=(8.6, .38 * len(p) + 1.9))
+        for y, r in enumerate(p.itertuples()):
+            c = KIND[kind(r.model)]
+            post_v = 100 * r.timed_reminder_f1
+            m = cv[(cv.stage == stage) & (cv.model == r.model)]
+            cv_v = 100 * m.timed_reminder_f1_mean.iloc[0] if len(m) else np.nan
+            if len(m):
+                ax.plot([cv_v, post_v], [y, y], color=c, lw=1, alpha=.35)
+                ax.scatter([cv_v], [y], s=40, marker="D", facecolors="white", edgecolors=c, linewidths=1.5, zorder=3)
+            ax.scatter([post_v], [y], s=52, color=c, edgecolors="white", linewidths=1.5, zorder=3)
+            ax.text(post_v + .5, y, f"{post_v:.1f}", va="center", fontsize=8, color=INK)
+        rel = 100 * p[p.model == RELEASE].timed_reminder_f1.iloc[0]
+        ax.axvline(rel, color=KIND["Release model"], lw=1, ls=":")
+        ax.set_yticks(range(len(p)), p.model, fontsize=8, color=INK)
+        ax.set_xlabel("Timed reminder F1 (%): reminder decision and 3-hour window both right", fontsize=8, color=INK2)
+        style(ax)
+        f.suptitle(title, x=.01, ha="left", fontsize=11, color=INK)
+        f.text(.01, .9 - .1 / (.38 * len(p) + 1.9),
+               "● post-hoc score period (2022)   ◇ mean of 5 CV folds (development, harder period)   dotted = release.\n"
+               "Paired differences with 95% intervals: posthoc_bootstrap_*.png", fontsize=7.5, color=INK2)
+        legend(f)
+        f.tight_layout(rect=(0, .06, 1, .86))
+        f.savefig(out / "figures" / f"overview_{stage}.png", dpi=200)
+        plt.close(f)
