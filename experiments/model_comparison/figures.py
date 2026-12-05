@@ -157,42 +157,66 @@ SHORT = {RELEASE: "Release HGB (current model)", "HistGradientBoosting (tuned)":
 
 
 def scoreboard(out):
-    """Plain bar chart per stage: one bar per model, value printed, verdict vs. the current model."""
+    """Report card: one row per model, one column per stage; colour = verdict against the current model."""
+    from matplotlib.patches import FancyBboxPatch
     post = pd.read_csv(out / "posthoc_results.csv")
     boot = pd.read_csv(out / "posthoc_bootstrap.csv")
-    panels = [("daily", "f1", "Model 1: did it pick the right days?", "Daily F1 (%)"),
-              ("hourly", "conditional_window", "Model 2: was the workout inside the 3-hour window?",
-               "3-hour window hit on reminded workout days (%)"),
-              ("sequence (own two stages)", "timed_reminder_f1", "Whole app: right day AND right window",
-               "Timed reminder F1 (%)")]
-    n = max(len(post[post.stage == s]) for s, *_ in panels)
-    fig, axes = plt.subplots(1, 3, figsize=(17, .42 * n + 2.4))
-    for ax, (stage, metric, title, xlabel) in zip(axes, panels):
-        p = post[post.stage == stage].sort_values(metric)
-        for y, r in enumerate(p.itertuples()):
-            v = 100 * getattr(r, metric)
-            c = KIND[kind(r.model)]
-            ax.barh(y, v, height=.62, color=c, alpha=1 if r.model == RELEASE else .75)
-            if r.model == RELEASE:
-                label, verdict = f"{v:.1f}   current model", "current"
+    cols = [("daily", "f1", "Model 1\nPicks the right days\n(daily F1)"),
+            ("hourly", "conditional_window", "Model 2\nWorkout inside the 3-hour window\n(window hit)"),
+            ("sequence (own two stages)", "timed_reminder_f1", "Whole app\nRight day AND right window\n(timed F1)")]
+    rows = [(RELEASE, RELEASE, RELEASE, RELEASE), ("HGB, retuned", "HistGradientBoosting (tuned)", "HistGradientBoosting (tuned)", None),
+            ("Random forest", "Random forest", "Random forest", None), ("MLP (small neural net)", "MLP (2 hidden layers)", "MLP (2 hidden layers)", None),
+            ("Logistic regression", "Logistic regression", "Logistic regression", None), ("k-nearest neighbors", "k-nearest neighbors", None, None),
+            ("SVM (RBF)", "SVM (RBF)", None, None), ("Decision tree", "Decision tree", None, None),
+            ("Gaussian naive Bayes", "Gaussian naive Bayes", None, None),
+            ("Weekday routine rules", "Weekday routine rule", "Weekday same-hour rule", "Weekday routine rule (as in train.py)"),
+            ("Always recommend", "Always recommend", None, "Always recommend"),
+            ("Transformer (raw history)", "Transformer encoder", "Transformer encoder", "Transformer encoder"),
+            ("GRU (raw history)", "GRU", "GRU", "GRU"), ("1D-CNN (raw history)", "1D-CNN", "1D-CNN", "1D-CNN")]
+    worse = matplotlib.colors.LinearSegmentedColormap.from_list("w", ["#fbe3e3", "#ec4647", "#a51d1e"])
+    fig, ax = plt.subplots(figsize=(11.5, .52 * len(rows) + 2.6))
+    ax.set_xlim(0, 4.3)
+    ax.set_ylim(len(rows) + .1, -1.7)
+    ax.axis("off")
+    for j, (_, _, title) in enumerate(cols):
+        ax.text(1.65 + j * .9, -.95, title, ha="center", va="center", fontsize=8.5, color=INK, linespacing=1.3)
+    for i, (label, *names) in enumerate(rows):
+        is_rel = names[0] == RELEASE
+        ax.text(1.12, i, "Current model (Release HGB)" if is_rel else label, ha="right", va="center", fontsize=9.5,
+                color=INK, fontweight="bold" if is_rel else None)
+        for j, ((stage, metric, _), name) in enumerate(zip(cols, names)):
+            x = 1.25 + j * .9
+            if name is None:
+                ax.text(x + .4, i, "–", ha="center", va="center", fontsize=9, color="#c4c4c4")
+                continue
+            v = 100 * post[(post.stage == stage) & (post.model == name)][metric].iloc[0]
+            if is_rel:
+                face, text, sub = "#f47230", "white", "current"
             else:
-                b = boot[(boot.stage == stage) & (boot.model == r.model) & (boot.metric == metric)].iloc[0]
-                verdict = "slightly better" if b.ci_low > 0 else "worse" if b.ci_high < 0 else "same"
-                label = f"{v:.1f}   ({100 * b.observed_diff:+.1f})  {verdict}"
-            ax.text(v + 1, y, label, va="center", fontsize=8,
-                    color="#b3261e" if verdict == "worse" else INK, fontweight="bold" if r.model == RELEASE else None)
-        ax.set_yticks(range(len(p)), [SHORT.get(m, m) for m in p.model], fontsize=8.5, color=INK)
-        ax.set_xlim(0, 118)
-        ax.set_xticks([0, 20, 40, 60, 80, 100])
-        ax.set_xlabel(xlabel, fontsize=8, color=INK2)
-        ax.set_title(title, fontsize=10, color=INK, loc="left")
-        style(ax)
-    fig.suptitle("Model comparison at a glance (2022 score period; longer bar = better)", x=.01, ha="left",
-                 fontsize=12, color=INK)
-    fig.text(.01, .9 - .1 / (.42 * n + 2.4),
-             "(±x) = difference from the current model in points. 'same' = its 95% paired participant-bootstrap interval includes 0; "
-             "'worse' / 'slightly better' = the whole interval is below / above 0.", fontsize=8, color=INK2)
-    legend(fig)
-    fig.tight_layout(rect=(0, .06, 1, .86))
+                b = boot[(boot.stage == stage) & (boot.model == name) & (boot.metric == metric)].iloc[0]
+                d = 100 * b.observed_diff
+                if b.ci_high < 0:
+                    face, verdict = worse(min(1.0, abs(d) / 15.0)), "worse"  # float: an int indexes the colour table
+                elif b.ci_low > 0:
+                    face, verdict = "#257de0", "better"
+                else:
+                    face, verdict = "#e6e6e6", "same"
+                text = "white" if verdict != "same" and (verdict == "better" or abs(d) > 6) else INK
+                sub = f"{d:+.1f} · {verdict}" + ("*" if verdict == "better" else "")
+            ax.add_patch(FancyBboxPatch((x + .03, i - .4), .74, .8, boxstyle="round,pad=0,rounding_size=0.06",
+                                        facecolor=face, edgecolor="white", linewidth=2))
+            ax.text(x + .4, i - .1, f"{v:.1f}", ha="center", va="center", fontsize=10.5, color=text, fontweight="bold")
+            ax.text(x + .4, i + .2, sub, ha="center", va="center", fontsize=7, color=text)
+        if is_rel:
+            ax.plot([0, 4.0], [i + .55, i + .55], color="#c4c4c4", lw=1)
+    fig.suptitle("Model report card: is any model better than the current one?", x=.02, ha="left", fontsize=13, color=INK)
+    fig.text(.02, .935, "2022 score period (post-hoc). Each cell: score (%) and difference from the current model.", fontsize=8.5, color=INK2)
+    handles = [matplotlib.patches.Patch(facecolor=c, label=l) for c, l in
+               [("#f47230", "current model"), ("#e6e6e6", "same (no real difference)"), ("#ec4647", "worse (darker = bigger gap)"),
+                ("#257de0", "better")]]
+    fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, fontsize=8.5, labelcolor=INK)
+    fig.text(.5, .045, "'same' / 'worse' / 'better' = 95% paired participant-bootstrap interval of the difference includes 0 / is below 0 / is above 0. "
+             "'–' = model not built for that stage.  *2022 only: not ahead in cross-validation (2 of 5 folds).", ha="center", fontsize=7, color=INK2)
+    fig.subplots_adjust(left=.01, right=.99, top=.9, bottom=.09)
     fig.savefig(out / "figures" / "scoreboard.png", dpi=200)
     plt.close(fig)

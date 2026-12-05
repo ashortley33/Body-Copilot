@@ -11,7 +11,10 @@
 
 ## Results at a glance
 
-![Scoreboard](results/figures/scoreboard.png)
+![Model report card](results/figures/scoreboard.png)
+
+<details>
+<summary><b>Same results as a table, with a one-line takeaway per model</b></summary>
 
 | Model | Model 1: daily F1 | Model 2: 3-hour window hit | Whole app: timed F1 | Takeaway |
 |---|---:|---:|---:|---|
@@ -31,6 +34,8 @@
 | 1D-CNN (raw history) | 75.6 ≈ | 55.4 ↓ | 42.3 ↓ | Daily tie; timing much worse |
 
 2022 score period (post-hoc). ↓ / ≈ / ↑ = worse / no real difference / better than the current model (95% paired participant bootstrap). "–" = not applicable.
+
+</details>
 
 ## Model 1 (daily): why the scores look this way
 
