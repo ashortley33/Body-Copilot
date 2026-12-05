@@ -377,6 +377,7 @@ def main(cache, out_dir):
     (out_dir / "explain_examples.md").write_text("\n".join(out))
     import figures
     figures.overview(out_dir)
+    figures.scoreboard(out_dir)
     print("\n".join(out))
 
 
