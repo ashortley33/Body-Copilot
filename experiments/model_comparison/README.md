@@ -76,7 +76,7 @@ Every model gets the same 13 history features and the same timing model (the rel
 | Decision tree | One small tree (157 nodes) that can be drawn in full. | Slightly worse (−0.5 CV, −0.7 [−1.4, −0.1] post-hoc). |
 | k-nearest neighbors | Simple. Ties the release on timed F1. | Stores every training day. About 150× slower inference. Sensitive to scaling. |
 | SVM (RBF) | Ties on timed F1. | Ranks days worse (AP 77 vs 84, ROC-AUC 82 vs 86 post-hoc). 38 s to train. Slowest inference. |
-| Gaussian naive Bayes | Tiny and instant. | Feature-independence assumption breaks (rates and counts are correlated). Worst calibration. Significantly worse. See 7B. |
+| Gaussian naive Bayes | Tiny and instant. | Overlapping features make it overconfident (worst calibration). A simple per-class Gaussian cannot model interactions. Significantly worse. See 7B and the tests. |
 | MLP (2 hidden layers) | Ties the release. | Needs scaling. Less interpretable. One sklearn seed was used, so seed sensitivity was not measured. |
 | Weekday routine rule | No training, easy to explain. | Up to 3.5 points behind on daily F1. Misses routine changes (7C). |
 | Always recommend | Highest coverage (73%). | Only 33% of reminders succeed. |
@@ -170,7 +170,7 @@ Each case below shows an excerpt of the history a model actually receives, follo
 
 **Why this matters:** this person worked out on 8 of the last 8 Fridays and on 44 of the last 56 days. The `rate_weekday` (0.90) and `rate_28` (0.73) features already encode that habit, and every reasonable model reads it the same way (0.66 to 0.80 above, naive Bayes aside). Across all validation days, the routine features alone already rank days well: `rate_28` alone reaches AP 0.716 and `rate_weekday` alone 0.693, against 0.766 for the full release model. The remaining signal is small, so random forest, k-NN, MLP and logistic regression all land within about 1 point of each other. Naive Bayes is the exception (B).
 
-### B. Why naive Bayes is worse: it counts the same evidence several times
+### B. Why naive Bayes is worse: it counts overlapping evidence (this explains its overconfidence; see the tests below for the rest)
 
 **One validation day (example person B, actual: rest):**
 
@@ -300,6 +300,76 @@ The rule keeps the old habit; the learned models also weigh the most recent week
 
 Person F has 2 recorded workout days in these 8 weeks. With so few workouts no history feature rises high enough to pass the cutoff. The model stays silent and the person's F1 is close to 0. Every model reads the same sparse history, which is why per-person F1 ranks agree across models (Spearman ≥ 0.92) and 4 people stay below F1 0.2 under all 13 models. Raising the score for these people needs a different product rule (for example a lower personal cutoff or a weekly nudge), not a different classifier. Per-person values use the post-hoc score period.
 
+### Are these the real reasons? Controlled tests
+
+The examples above show what the data looks like. The tests below check each explanation by changing one thing and measuring whether the gap closes. All of them run on the validation split (`diagnose.py`), so the post-hoc period is not used again.
+
+| Explanation | Test | Verdict |
+|---|---|---|
+| A. Good daily models tie because they read the same signal | They make the same reminder decision as the release model on 92–95% of days. Their probability ranks correlate 0.97–1.00 with the release (SVM 0.87) | **Confirmed** |
+| B. Naive Bayes loses because its features overlap | Removing the overlap (PCA whitening) removes the overconfidence: extreme predictions fall from 83% to 17% and Brier from 0.281 to 0.201. But timed F1 only recovers from 49.4 to 50.1 (release 51.3) | **Partly confirmed.** Overlap causes the overconfidence. The remaining gap comes from naive Bayes' simple per-class Gaussian model, which cannot represent interactions between features |
+| C. The weekday rule loses because it ignores the last week | Adding `rate_7` to the rule raises timed F1 from 47.8 to 51.0, closing 3.2 of the 3.5-point gap. The release advantage grows with disagreement between the recent week and the weekday history (+2.4 → +4.5 points) | **Confirmed** |
+| D. Sequence models miss the time because they learned the average person | Their hourly scores resemble the population average (ρ 0.85–0.87 for GRU and CNN) more than the person's own hours (0.65–0.67). On very regular people the release hits 90.5%, GRU 50.3% and CNN 46.3%. A zero-training "this person's busiest 3 hours" rule (63.9%) beats GRU and CNN | **Confirmed** |
+| F. Hard people get no reminders because they rarely work out | Measured in F: 17% workout days vs 68%, mean highest probability 0.51 vs 0.87, about 5 reminders vs 140 | **Measured directly** |
+
+### Test 1. Do the good daily models tie because they make the same decisions?
+
+**Measured:** on each of the 4,113 validation days, does each model send the same reminder / no-reminder decision as the release model (each at its own frozen cutoff)?
+
+| Model | Same decision as release | Days that differ | Rank correlation of probabilities with release | Validation timed F1 |
+|---|---:|---:|---:|---:|
+| Release HGB | – | – | – | 51.3 |
+| HGB, retuned | 92.9% | 290 | 1.00 | 51.5 |
+| Random forest | 95.2% | 196 | 0.99 | 51.6 |
+| MLP (2 hidden layers) | 93.5% | 268 | 0.98 | 51.6 |
+| k-nearest neighbors | 93.6% | 264 | 0.98 | 51.7 |
+| Logistic regression | 91.8% | 337 | 0.97 | 51.1 |
+| SVM (RBF) | 93.8% | 254 | 0.87 | 51.8 |
+
+All six alternatives agree with the release on the same day for 83% of days. On the 688 days where at least one of them disagrees, the actual workout rate is 41%, against 45% on the days where all agree. So the disagreements fall on near coin-flip days, and wins and losses there cancel out.
+
+**Result:** the models rank the days almost identically (rank correlation shown) and make the same decision on most days, so their scores cannot differ by much. This is a measurement, not an assumption.
+
+### Test 2. Is naive Bayes worse because its features overlap?
+
+**Experiment:** keep naive Bayes and the same data, but remove the overlap between features: (a) rotate the 13 features into uncorrelated components (PCA whitening) or (b) keep only one feature per idea. If correlation is the cause, the score should recover.
+
+| Variant | AP | Brier (lower is better) | Predictions below 5% or above 95% | Validation timed F1 |
+|---|---:|---:|---:|---:|
+| Naive Bayes, all 13 features (as compared) | 0.747 | 0.281 | 83% | 49.4 |
+| Naive Bayes on decorrelated features (PCA whitening, same 13 inputs) | 0.712 | 0.201 | 17% | 50.1 |
+| Naive Bayes, one feature per idea (weekday, lag1, rate_7, rate_weekday) | 0.739 | 0.239 | 58% | 50.0 |
+| Release HGB (reference) | 0.766 | 0.178 | 4% | 51.3 |
+
+### Test 3. Is the weekday rule worse because it ignores the most recent week?
+
+**Experiment:** split validation days by how much the last 7 days disagree with the 8-week weekday history, and compare reminder decisions (right = reminder on a workout day or no reminder on a rest day). Then give the rule the last week too: score = average of `rate_weekday` and `rate_7`, with its cutoff chosen the same way.
+
+| Validation days | Days | Weekday rule right | Release right | Release advantage |
+|---|---:|---:|---:|---:|
+| Recent week agrees with weekday history (|rate_7 − rate_weekday| ≤ 0.2) | 2,580 | 70.3% | 72.7% | +2.4 |
+| Some disagreement (0.2 to 0.4) | 1,331 | 70.6% | 74.5% | +3.8 |
+| Strong disagreement (> 0.4) | 202 | 66.8% | 71.3% | +4.5 |
+
+| Rule | Validation timed F1 |
+|---|---:|
+| Weekday rule (weekday history only) | 47.8 |
+| Same rule plus the last 7 days | 51.0 |
+| Release HGB | 51.3 |
+
+### Test 4. Do the sequence models miss the time because they learned the average person?
+
+**Experiment:** on the 1,828 validation workout days, compare each model's 24 hourly scores with (a) **this person's own** past workout hours (counts per clock hour over the 56 days the model sees) and (b) the **population average** (how often each hour is a workout hour across all training days). Also score two models that need no training: "always the population's busiest 3 hours" and "this person's busiest 3 hours in the last 56 days".
+
+| Timing source | 3-hour window hit, all validation workout days | Hit on very regular people (147 days: ≥ 80% of past workout hours in one 3-hour band) | Similarity to the person's own hours (Spearman) | Similarity to the population average (Spearman) |
+|---|---:|---:|---:|---:|
+| Release HGB | 67.7% | 90.5% | 0.83 | 0.69 |
+| GRU | 48.9% | 50.3% | 0.67 | 0.85 |
+| 1D-CNN | 47.6% | 46.3% | 0.65 | 0.87 |
+| Transformer encoder | 59.1% | 62.6% | 0.74 | 0.76 |
+| Population's busiest 3 hours, same for everyone | 28.7% | 37.4% | – | – |
+| This person's busiest 3 hours (simple count) | 63.9% | 91.2% | – | – |
+
 ## 8. Cost
 
 Training time is one fit on the release training split, on an 8-core laptop CPU. Inference is the time to score 1,000 days; hourly models score 24 rows per day.
@@ -362,6 +432,7 @@ python develop.py ROUTINE.parquet SENSORS.parquet
 python posthoc.py ROUTINE.parquet SENSORS.parquet
 # 3) raw-data explanations and overview charts (reads the cache and frozen models)
 python explain.py
+python diagnose.py
 # optional plumbing check on the already-used validation split
 python posthoc.py ROUTINE.parquet SENSORS.parquet --period threshold --out /tmp/dry/results
 ```
@@ -375,5 +446,6 @@ The cache (features, fitted models, finished stages) goes to `../../data/model_c
 | `develop.py` | Validation tuning, rolling-origin CV, `frozen.json` |
 | `posthoc.py` | Score-period evaluation, per-participant spread, paired bootstrap |
 | `figures.py` | Static PNG figures |
+| `diagnose.py` | Controlled tests of each explanation on the validation split (`results/diagnostics.md`) |
 | `explain.py` | Raw-data examples for section 7 (`results/explain_examples.md`, `explain_*.png`) and the overview charts |
 | `results/` | Aggregated CSVs and figures only |
