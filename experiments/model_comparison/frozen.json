@@ -1,0 +1,304 @@
+{
+  "note": "Frozen before this study read any score-period label.",
+  "frozen_at": "2026-12-05T16:19:51+00:00",
+  "input_hashes": {
+    "routine": "c2caea0852880fb4690d779a3fd559f4bda6bac831ad6f0707e5654be6a7c2db",
+    "sensors": "31bb912e12822666b0e20c91a8267b8d3f74cca7dd6c7e979e1f9848f653bd90"
+  },
+  "selection": "fit < 2021-05-22, choose configs and cutoffs on 2021-05-22 to 2022-01-05",
+  "cv_block_starts": [
+    "2019-10-01",
+    "2020-03-11",
+    "2020-07-08",
+    "2020-10-27",
+    "2021-03-01",
+    "2021-07-28",
+    "2022-01-06"
+  ],
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "2.3.2",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.16.2",
+    "torch": "2.15.0",
+    "matplotlib": "3.11.2",
+    "duckdb": "1.5.0",
+    "python": "3.13.5"
+  },
+  "seeds": {
+    "sklearn": 498,
+    "sequence": [
+      498,
+      499,
+      500
+    ],
+    "svm_max_days": 30000
+  },
+  "daily": {
+    "Logistic regression": {
+      "config": 1,
+      "cutoff": 0.37988746475360263,
+      "max_f1_cutoff": 0.2910380287496657,
+      "baseline": false
+    },
+    "Decision tree": {
+      "config": {
+        "max_depth": 8,
+        "min_samples_leaf": 200
+      },
+      "cutoff": 0.46396396396396394,
+      "max_f1_cutoff": 0.3322475570032573,
+      "baseline": false
+    },
+    "Random forest": {
+      "config": {
+        "max_features": "sqrt",
+        "min_samples_leaf": 20
+      },
+      "cutoff": 0.423526606644427,
+      "max_f1_cutoff": 0.3455509639511904,
+      "baseline": false
+    },
+    "HistGradientBoosting (release)": {
+      "config": {
+        "max_iter": 100,
+        "learning_rate": 0.12,
+        "max_leaf_nodes": 9,
+        "min_samples_leaf": 60,
+        "l2_regularization": 4
+      },
+      "cutoff": 0.3955164273631592,
+      "max_f1_cutoff": 0.33583555225918543,
+      "baseline": false
+    },
+    "k-nearest neighbors": {
+      "config": {
+        "n_neighbors": 200
+      },
+      "cutoff": 0.435,
+      "max_f1_cutoff": 0.37,
+      "baseline": false
+    },
+    "SVM (RBF)": {
+      "config": {
+        "C": 3,
+        "gamma": "scale"
+      },
+      "cutoff": 0.3388484670271798,
+      "max_f1_cutoff": 0.2063524491854189,
+      "baseline": false
+    },
+    "Gaussian naive Bayes": {
+      "config": 1e-09,
+      "cutoff": 0.9406878702413984,
+      "max_f1_cutoff": 0.5203109888472108,
+      "baseline": false
+    },
+    "MLP (2 hidden layers)": {
+      "config": {
+        "hidden_layer_sizes": [
+          64,
+          32
+        ],
+        "alpha": 0.0001
+      },
+      "cutoff": 0.4158259650770547,
+      "max_f1_cutoff": 0.36803689204421564,
+      "baseline": false
+    },
+    "Always recommend": {
+      "config": null,
+      "cutoff": 1.0,
+      "max_f1_cutoff": 1.0,
+      "baseline": true
+    },
+    "Weekday routine rule": {
+      "config": null,
+      "cutoff": 0.5555555820465088,
+      "max_f1_cutoff": 0.375,
+      "baseline": true
+    }
+  },
+  "hourly": {
+    "Logistic regression": {
+      "config": 0.001,
+      "gate_cutoff": 0.47419919537363536,
+      "baseline": false
+    },
+    "Random forest": {
+      "config": {
+        "max_features": 0.3,
+        "min_samples_leaf": 100
+      },
+      "gate_cutoff": 0.47419919537363536,
+      "baseline": false
+    },
+    "HistGradientBoosting (release)": {
+      "config": {
+        "max_iter": 120,
+        "learning_rate": 0.15,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 75,
+        "l2_regularization": 2,
+        "max_bins": 64
+      },
+      "gate_cutoff": 0.3653080476505197,
+      "baseline": false
+    },
+    "MLP (2 hidden layers)": {
+      "config": {
+        "hidden_layer_sizes": [
+          64,
+          32
+        ],
+        "alpha": 0.001
+      },
+      "gate_cutoff": 0.47419919537363536,
+      "baseline": false
+    },
+    "Weekday same-hour rule": {
+      "config": null,
+      "gate_cutoff": 0.47419919537363536,
+      "baseline": true
+    }
+  },
+  "sequence": {
+    "1D-CNN": {
+      "config": {
+        "width": 64,
+        "lr": 0.001
+      },
+      "config_index": 1,
+      "seeds": [
+        498,
+        499,
+        500
+      ],
+      "cutoffs": {
+        "498": {
+          "own": 0.511934220790863,
+          "daily": 0.4571751058101654,
+          "hourly": 0.48700317579139546,
+          "max_f1": 0.4263802170753479
+        },
+        "499": {
+          "own": 0.5030903220176697,
+          "daily": 0.46036696434020996,
+          "hourly": 0.5025829137224905,
+          "max_f1": 0.3934020400047302
+        },
+        "500": {
+          "own": 0.4202854335308075,
+          "daily": 0.41515520215034485,
+          "hourly": 0.3657883635794817,
+          "max_f1": 0.3528244197368622
+        }
+      }
+    },
+    "GRU": {
+      "config": {
+        "width": 32,
+        "lr": 0.001
+      },
+      "config_index": 0,
+      "seeds": [
+        498,
+        499,
+        500
+      ],
+      "cutoffs": {
+        "498": {
+          "own": 0.4939281940460205,
+          "daily": 0.4449121057987213,
+          "hourly": 0.4747063880305759,
+          "max_f1": 0.306537389755249
+        },
+        "499": {
+          "own": 0.43993884325027466,
+          "daily": 0.41326653957366943,
+          "hourly": 0.3657883635794817,
+          "max_f1": 0.3002547323703766
+        },
+        "500": {
+          "own": 0.49723464250564575,
+          "daily": 0.4334140717983246,
+          "hourly": 0.4829112456393174,
+          "max_f1": 0.31885457038879395
+        }
+      }
+    },
+    "Transformer encoder": {
+      "config": {
+        "width": 64,
+        "lr": 0.001
+      },
+      "config_index": 1,
+      "seeds": [
+        498,
+        499,
+        500
+      ],
+      "cutoffs": {
+        "498": {
+          "own": 0.4568822681903839,
+          "daily": 0.35484910011291504,
+          "hourly": 0.5025829137224905,
+          "max_f1": 0.343441903591156
+        },
+        "499": {
+          "own": 0.4596949815750122,
+          "daily": 0.412381649017334,
+          "hourly": 0.48700317579139546,
+          "max_f1": 0.3173675835132599
+        },
+        "500": {
+          "own": 0.5276156067848206,
+          "daily": 0.45023468136787415,
+          "hourly": 0.5025459374722941,
+          "max_f1": 0.3322031497955322
+        }
+      }
+    }
+  },
+  "display_names": {
+    "HistGradientBoosting (release)": "HistGradientBoosting (tuned)"
+  },
+  "posthoc_rules": {
+    "min_labeled_days": 20,
+    "min_workouts": 5
+  },
+  "model_file_sha256": {
+    "daily_decision_tree.joblib": "7a2b258c7e23fc537e1e45db6e837e4faebf8f46001bbbcb237acdfecc426836",
+    "daily_gaussian_naive_bayes.joblib": "5e7984a99c8dcc56fad4c28bcce5edde25fc0e3c788180d7f49e74a334f22803",
+    "daily_histgradientboosting_release.joblib": "34067b617e59a03f251c17873a6f4540cff763af5b8cd2f9be63c69da8b35089",
+    "daily_k_nearest_neighbors.joblib": "d99639bff534bb0fdfd28b8502469380358eaacfa0c23de7a7ca6084ce3075e5",
+    "daily_logistic_regression.joblib": "b6bb39d38953dd40234c4e9445ee7a2ef1ed2819b6fc979a91ccd093c9e4c32c",
+    "daily_mlp_2_hidden_layers.joblib": "c54badef0d4dafb2c4ba050c379b6c4f380e0a7c5366c84dbfec9569fcc5d3f5",
+    "daily_random_forest.joblib": "63ef1afa14521fd93fca1556a576702d6349c98c58d09710e29796f5b28347ce",
+    "daily_svm_rbf.joblib": "7881d51ac9b3571d00e94813038031268d1ed7dc325c90aedc79fae0970d8e30",
+    "hourly_histgradientboosting_release.joblib": "dd4f022cfaf8640cb42c769b8a08b11143708d90e2bf32c1e87fdf9cff95e9b1",
+    "hourly_logistic_regression.joblib": "d580922ae315bd4b5cba04a80c7833f2f3cfd1fc6a630cd4579dcd29abdedde1",
+    "hourly_mlp_2_hidden_layers.joblib": "91c5eb5b4f36afe663e39e029d5094268af6a9153637a7a2ba4b78cb40d0392a",
+    "hourly_random_forest.joblib": "e10998a41e7364dd3f783e6b16756bea742acf044d518cc458e1c726561eed99",
+    "reference_hourly.joblib": "75bdf2d177b0ff82af784b7731e841428a9dd836d8fb6975e175b54794570fdd",
+    "release_daily.joblib": "29bdc1363ff2bc60c87c487b26ae540c81f13819482881a2fc6c2894764badc7",
+    "seq_1d_cnn_0_498.pt": "f7a3ca5fc65a9bf8928c727a03758b9de602b64887d6128d2ccfa67a659567ae",
+    "seq_1d_cnn_0_499.pt": "a0d9e2fb5cee8dd2079a1b589ec4d6b7b7618bafb262a675d3b729402edb6777",
+    "seq_1d_cnn_0_500.pt": "a7105bc4dc6185f5942e5d5ccc3ff03321eadc823a066521476dd944e463b738",
+    "seq_1d_cnn_1_498.pt": "7c62410d298fdea943747a6b6d6b6d231584944028a2fbb480057c2ef63955f1",
+    "seq_1d_cnn_1_499.pt": "fea7c5c31ffaab84cb6487e9bc1c3c403b2feb1cfa4286b3fa66b3cbdcab9f04",
+    "seq_1d_cnn_1_500.pt": "de28c5435ad6da4607a66f769a9660b3b3ee82410e6ef0c350b5d942a4f8ee13",
+    "seq_gru_0_498.pt": "bbb6df6c0e4d23480ed285eb334dd06bba6d933f06c9af0a081affe9ab9cb560",
+    "seq_gru_0_499.pt": "bbf2d9517e45c1cf8fafc4f11e063ffa1353b1b74aa91e299ca3dca573ff2467",
+    "seq_gru_0_500.pt": "5daca88e5852917f88893b0d5e6b86caa856d4404ef74eb76fa934e06ae59700",
+    "seq_gru_1_498.pt": "56b508bd0e2b7790d1e5242f95eab271390180ddd72629807f44c8a081f00b49",
+    "seq_gru_1_499.pt": "6eee8e0a68429de2ba68c155e9c4341a798b3d4f62c7f1d199ba68d6d4cb9f2a",
+    "seq_gru_1_500.pt": "1cd677dedc903e7bcf3dec5bcbb2eed718db8772e07dfce15413a3ea2672bf74",
+    "seq_transformer_encoder_0_498.pt": "6d5831064bfc6d59fae0538dba5d1dd0f8276f155f0b450ad73b236e2b93827b",
+    "seq_transformer_encoder_0_499.pt": "e151402f3d47d522d0439b3f35dda2d2786096d31e7399b4901909290f05bdf9",
+    "seq_transformer_encoder_0_500.pt": "317a51c3c1f77d8f5f1e4f185ca390c1811c9d15ad8547dedc397005928cbea7",
+    "seq_transformer_encoder_1_498.pt": "9e4860afb0c5af6859ceb2548b75837757d60e5c6d9f1ae1a84183601c5e1320",
+    "seq_transformer_encoder_1_499.pt": "f20e178161c9796d8dcedd4cdf87145fb83e25c89eedaae64c6a32e1adfd99d1",
+    "seq_transformer_encoder_1_500.pt": "7d66f57b691741680b3ff9fbf23f6ce343a308b015a5a4e68526ac75fe6b040b"
+  }
+}
