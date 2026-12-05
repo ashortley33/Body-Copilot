@@ -149,3 +149,50 @@ def overview(out):
         f.tight_layout(rect=(0, .06, 1, .86))
         f.savefig(out / "figures" / f"overview_{stage}.png", dpi=200)
         plt.close(f)
+
+
+SHORT = {RELEASE: "Release HGB (current model)", "HistGradientBoosting (tuned)": "HGB, retuned",
+         "MLP (2 hidden layers)": "MLP (small neural net)", "Weekday routine rule (as in train.py)": "Weekday routine rule",
+         "Transformer encoder": "Transformer"}
+
+
+def scoreboard(out):
+    """Plain bar chart per stage: one bar per model, value printed, verdict vs. the current model."""
+    post = pd.read_csv(out / "posthoc_results.csv")
+    boot = pd.read_csv(out / "posthoc_bootstrap.csv")
+    panels = [("daily", "f1", "Model 1: did it pick the right days?", "Daily F1 (%)"),
+              ("hourly", "conditional_window", "Model 2: was the workout inside the 3-hour window?",
+               "3-hour window hit on reminded workout days (%)"),
+              ("sequence (own two stages)", "timed_reminder_f1", "Whole app: right day AND right window",
+               "Timed reminder F1 (%)")]
+    n = max(len(post[post.stage == s]) for s, *_ in panels)
+    fig, axes = plt.subplots(1, 3, figsize=(17, .42 * n + 2.4))
+    for ax, (stage, metric, title, xlabel) in zip(axes, panels):
+        p = post[post.stage == stage].sort_values(metric)
+        for y, r in enumerate(p.itertuples()):
+            v = 100 * getattr(r, metric)
+            c = KIND[kind(r.model)]
+            ax.barh(y, v, height=.62, color=c, alpha=1 if r.model == RELEASE else .75)
+            if r.model == RELEASE:
+                label, verdict = f"{v:.1f}   current model", "current"
+            else:
+                b = boot[(boot.stage == stage) & (boot.model == r.model) & (boot.metric == metric)].iloc[0]
+                verdict = "slightly better" if b.ci_low > 0 else "worse" if b.ci_high < 0 else "same"
+                label = f"{v:.1f}   ({100 * b.observed_diff:+.1f})  {verdict}"
+            ax.text(v + 1, y, label, va="center", fontsize=8,
+                    color="#b3261e" if verdict == "worse" else INK, fontweight="bold" if r.model == RELEASE else None)
+        ax.set_yticks(range(len(p)), [SHORT.get(m, m) for m in p.model], fontsize=8.5, color=INK)
+        ax.set_xlim(0, 118)
+        ax.set_xticks([0, 20, 40, 60, 80, 100])
+        ax.set_xlabel(xlabel, fontsize=8, color=INK2)
+        ax.set_title(title, fontsize=10, color=INK, loc="left")
+        style(ax)
+    fig.suptitle("Model comparison at a glance (2022 score period; longer bar = better)", x=.01, ha="left",
+                 fontsize=12, color=INK)
+    fig.text(.01, .9 - .1 / (.42 * n + 2.4),
+             "(±x) = difference from the current model in points. 'same' = its 95% paired participant-bootstrap interval includes 0; "
+             "'worse' / 'slightly better' = the whole interval is below / above 0.", fontsize=8, color=INK2)
+    legend(fig)
+    fig.tight_layout(rect=(0, .06, 1, .86))
+    fig.savefig(out / "figures" / "scoreboard.png", dpi=200)
+    plt.close(fig)
