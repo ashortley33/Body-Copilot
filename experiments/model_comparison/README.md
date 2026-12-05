@@ -111,7 +111,7 @@ Every model gets the same 97 hourly features, and the reminder decision is alway
 | MLP | Ties on timed F1. | Lowest exact-hour hit among the learned models in CV. |
 | Weekday same-hour rule | Transparent. | 7 points lower window hit in CV. Misses moved workout times (7E). |
 
-More detail: `results/figures/cv_hourly.png`, `results/figures/posthoc_bootstrap_hourly.png`.
+More detail: `results/figures/cv_hourly.png`, `results/figures/posthoc_bootstrap_hourly.png`. Why the timing models score this way: section 7, "Why the timing (Model 2) results look this way".
 
 ## 6. End to end: release vs. sequence models that learn from raw history
 
@@ -370,6 +370,54 @@ All six alternatives agree with the release on the same day for 83% of days. On 
 | Population's busiest 3 hours, same for everyone | 28.7% | 37.4% | – | – |
 | This person's busiest 3 hours (simple count) | 63.9% | 91.2% | – | – |
 
+### Why the timing (Model 2) results look this way
+
+![Hourly analysis](results/figures/hourly_analysis.png)
+
+**1. Where the timing accuracy comes from.** A zero-training rule, "this person's busiest 3 hours in the last 56 days", already hits 64.0%. The release model hits 67.7%, so machine learning adds about 4 points. Both hit on 1,064 days, only the release on 174 and only the rule on 106. Timing is mostly the person's own usual workout hour.
+
+**2. Model by model:** the tabular models get the same 97 features and pick the same or an adjacent window as the release on 86–96% of days, so they score the same. The weekday same-hour rule sees only 8 same-weekday days and misses moved workout times. The sequence models pick the release's window on only 18–34% of days and lose even to the zero-training rule (Test 4: they learned the average person).
+
+| Timing model | 3-hour window hit | Same window as release | Window within 1 hour of release's |
+|---|---:|---:|---:|
+| HistGradientBoosting (tuned) | 67.8% | 88.5% | 96.4% |
+| Random forest | 67.8% | 83.2% | 93.7% |
+| Release HGB (frozen config) | 67.7% | – | – |
+| MLP (2 hidden layers) | 66.6% | 67.9% | 85.8% |
+| Logistic regression | 66.5% | 77.5% | 91.9% |
+| Person's busiest 3 hours (no training) | 64.0% | 55.2% | 79.1% |
+| Weekday same-hour rule | 60.1% | 46.4% | 76.4% |
+| Transformer encoder | 59.1% | 33.8% | 67.1% |
+| GRU | 48.9% | 17.5% | 46.3% |
+| 1D-CNN | 47.6% | 16.5% | 44.4% |
+
+**3. Accuracy depends on the person, not only the model.** The tabular models rise steeply with routine regularity; the sequence models stay roughly flat because they do not use the person's own hours. The release model's edge over the zero-training rule is on irregular people (+8.8 points on very irregular ones); on very regular people a simple count is already as good. Rows use people with at least 10 past workout hours.
+
+| How regular the person's workout time is (share of past workout hours in their busiest 3-hour band) | Days | Release HGB (frozen config) | Person's busiest 3 hours (no training) | Weekday same-hour rule | Transformer encoder | GRU |
+|---|---:|---:|---:|---:|---:|---:|
+| Very irregular (< 40%) | 558 | 59.5% | 50.7% | 52.0% | 50.9% | 44.8% |
+| Irregular (40–60%) | 739 | 66.2% | 65.0% | 58.6% | 62.9% | 51.7% |
+| Regular (60–80%) | 321 | 79.4% | 78.2% | 76.0% | 67.3% | 52.6% |
+| Very regular (≥ 80%) | 147 | 90.5% | 91.2% | 81.6% | 62.6% | 50.3% |
+
+| Past workout hours in the last 56 days | Days | Release hit |
+|---|---:|---:|
+| 0 | 9 | 22.2% |
+| 1–9 | 54 | 50.0% |
+| 10–29 | 288 | 62.2% |
+| 30 or more | 1,477 | 69.7% |
+
+**4. Why the release still misses 32% of workout days (590 days).** Most misses are days that are hard for any history-based model: irregular workout times, near misses caused by the fixed 3-hour width, and workouts at hours never seen in the person's history.
+
+| Why the release model misses (one day can fall in several rows) | Share of the release's misses |
+|---|---:|
+| The person's workout time is irregular (< 60% of past workout hours in one 3-hour band) | 81% |
+| Just outside: the nearest workout hour is within 3 hours of the window's centre | 39% |
+| The workout happened only at hours this person never worked out at in the last 56 days | 15% (vs 0.6% of hits) |
+| Little history (fewer than 10 past workout hours) | 6% |
+
+Regularity is measured on the same 56-day history the models see. "Never seen" looks back 56 days only.
+
 ## 8. Cost
 
 Training time is one fit on the release training split, on an 8-core laptop CPU. Inference is the time to score 1,000 days; hourly models score 24 rows per day.
@@ -446,6 +494,6 @@ The cache (features, fitted models, finished stages) goes to `../../data/model_c
 | `develop.py` | Validation tuning, rolling-origin CV, `frozen.json` |
 | `posthoc.py` | Score-period evaluation, per-participant spread, paired bootstrap |
 | `figures.py` | Static PNG figures |
-| `diagnose.py` | Controlled tests of each explanation on the validation split (`results/diagnostics.md`) |
+| `diagnose.py` | Controlled tests of each explanation and the timing analysis, on the validation split (`results/diagnostics.md`, `results/hourly_analysis.md`) |
 | `explain.py` | Raw-data examples for section 7 (`results/explain_examples.md`, `explain_*.png`) and the overview charts |
 | `results/` | Aggregated CSVs and figures only |

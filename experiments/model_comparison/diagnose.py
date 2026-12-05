@@ -184,6 +184,128 @@ All six alternatives agree with the release on the same day for {100 * allsame.m
 
 RELEASE_NAME = "Release HGB"
 
+def hourly_analysis(cache=HERE.parents[1] / "data" / "model_comparison_cache", out=HERE / "results"):
+    """Where the 3-hour window hit comes from, and why the release still misses about a third of days."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from common import select_window
+    from figures import INK, INK2, KIND, kind, legend, style
+    meta, _, hourly, truth, grid = load(cache)
+    models, frozen = cache / "models", json.loads((HERE / "frozen.json").read_text())
+    va = (meta.split.eq("threshold") & meta.label.notna()).to_numpy()
+    idx = np.flatnonzero(va)[meta.label.to_numpy()[va] == 1]
+    Tw, X, g = truth[idx], np.asarray(hourly[idx]).reshape(-1, len(HOUR_FEATURES)), np.asarray(grid[idx])
+    rel = "Release HGB (frozen config)"
+    sc = {rel: joblib.load(models / "reference_hourly.joblib").predict_proba(X)[:, 1].reshape(-1, 24)}
+    for n, show in [(HGB, "HistGradientBoosting (tuned)"), ("Random forest", "Random forest"),
+                    ("MLP (2 hidden layers)", "MLP (2 hidden layers)"), ("Logistic regression", "Logistic regression")]:
+        sc[show] = joblib.load(models / f"hourly_{slug(n)}.joblib").predict_proba(X)[:, 1].reshape(-1, 24)
+    personal = g[:, 0].sum(axis=1).astype(float)
+    sc["Person's busiest 3 hours (no training)"] = personal + 1e-6
+    sc["Weekday same-hour rule"] = np.asarray(hourly[idx][:, :, HF("weekday_same_rate")])
+    for n in ["Transformer encoder", "GRU", "1D-CNN"]:
+        info = frozen["sequence"][n]
+        net = SEQUENCE[n](info["config"]["width"])
+        net.load_state_dict(torch.load(models / f"seq_{slug(n)}_{info['config_index']}_{info['seeds'][0]}.pt"))
+        sc[n] = seq_predict(net, g)[1]
+    start = {n: select_window(s.astype(np.float64))[0] for n, s in sc.items()}
+    hit = {n: timing(s, Tw)[0] for n, s in sc.items()}
+    total = personal.sum(axis=1)
+    band = np.lib.stride_tricks.sliding_window_view(personal, 3, axis=1).sum(axis=2).max(axis=1)
+    focus = band / np.maximum(total, 1)
+    bins = [("Very irregular (< 40%)", (total >= 10) & (focus < .4)), ("Irregular (40–60%)", (total >= 10) & (focus >= .4) & (focus < .6)),
+            ("Regular (60–80%)", (total >= 10) & (focus >= .6) & (focus < .8)), ("Very regular (≥ 80%)", (total >= 10) & (focus >= .8))]
+    count_rule = "Person's busiest 3 hours (no training)"
+
+    order = sorted(sc, key=lambda n: -hit[n].mean())
+    t1 = ["| Timing model | 3-hour window hit | Same window as release | Window within 1 hour of release's |", "|---|---:|---:|---:|"]
+    for n in order:
+        same = "–" if n == rel else f"{100 * np.mean(start[n] == start[rel]):.1f}%"
+        near = "–" if n == rel else f"{100 * np.mean(np.minimum(abs(start[n] - start[rel]), 24 - abs(start[n] - start[rel])) <= 1):.1f}%"
+        t1.append(f"| {n} | {100 * hit[n].mean():.1f}% | {same} | {near} |")
+    both, only_r, only_c = (hit[rel] & hit[count_rule]).sum(), (hit[rel] & ~hit[count_rule]).sum(), (~hit[rel] & hit[count_rule]).sum()
+    show_models = [rel, count_rule, "Weekday same-hour rule", "Transformer encoder", "GRU"]
+    t2 = ["| How regular the person's workout time is (share of past workout hours in their busiest 3-hour band) | Days | "
+          + " | ".join(show_models) + " |", "|---|---:|" + "---:|" * len(show_models)]
+    for label, mk in bins:
+        t2.append(f"| {label} | {mk.sum():,} | " + " | ".join(f"{100 * hit[n][mk].mean():.1f}%" for n in show_models) + " |")
+    t3 = ["| Past workout hours in the last 56 days | Days | Release hit |", "|---|---:|---:|"]
+    for label, mk in [("0", total == 0), ("1–9", (total >= 1) & (total < 10)), ("10–29", (total >= 10) & (total < 30)), ("30 or more", total >= 30)]:
+        t3.append(f"| {label} | {mk.sum():,} | {100 * hit[rel][mk].mean():.1f}% |")
+    miss = ~hit[rel]
+    act = Tw == 1
+    unseen = np.array([(personal[k][act[k]] == 0).all() for k in range(len(Tw))])
+    mid = start[rel] + 1
+    nearest = np.array([min(min(abs(h - mid[k]), 24 - abs(h - mid[k])) for h in np.flatnonzero(a)) for k, a in enumerate(act)])
+    t4 = ["| Why the release model misses (one day can fall in several rows) | Share of the release's misses |", "|---|---:|",
+          f"| The person's workout time is irregular (< 60% of past workout hours in one 3-hour band) | {100 * ((total >= 10) & (focus < .6))[miss].mean():.0f}% |",
+          f"| Just outside: the nearest workout hour is within 3 hours of the window's centre | {100 * (nearest[miss] <= 3).mean():.0f}% |",
+          f"| The workout happened only at hours this person never worked out at in the last 56 days | {100 * unseen[miss].mean():.0f}% (vs {100 * unseen[~miss].mean():.1f}% of hits) |",
+          f"| Little history (fewer than 10 past workout hours) | {100 * (total < 10)[miss].mean():.0f}% |"]
+
+    fig, axes = plt.subplots(1, 2, figsize=(15, 5.6), gridspec_kw=dict(width_ratios=[1, 1.15]))
+    ax = axes[0]
+    for y, n in enumerate(reversed(order)):
+        v = 100 * hit[n].mean()
+        c = KIND[kind(n)] if n != count_rule else KIND["Baseline rule"]
+        ax.barh(y, v, height=.62, color=c, alpha=1 if n == rel else .75)
+        ax.text(v + 1, y, f"{v:.1f}%", va="center", fontsize=8, color=INK, fontweight="bold" if n == rel else None)
+    ax.set_yticks(range(len(order)), list(reversed(order)), fontsize=8.5, color=INK)
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("3-hour window hit on validation workout days (%)", fontsize=8, color=INK2)
+    ax.set_title("Each timing model, all workout days", fontsize=10, color=INK, loc="left")
+    style(ax)
+    ax = axes[1]
+    xs = np.arange(len(bins))
+    lines = [(rel, KIND["Release model"], "-"), (count_rule, "#666666", "--"), ("Weekday same-hour rule", "#9c9c9c", "-"),
+             ("Transformer encoder", "#6a4ce2", "-"), ("GRU", KIND["Sequence model (raw history)"], "-")]
+    for n, c, ls in lines:
+        v = [100 * hit[n][mk].mean() for _, mk in bins]
+        ax.plot(xs, v, color=c, lw=2, ls=ls, marker="o", markersize=6)
+        nudge = {rel: -2.5, count_rule: 3}.get(n, 0)  # keep the two top labels apart
+        ax.text(xs[-1] + .08, v[-1] + nudge, n.replace(" (no training)", " (no training)"), va="center", fontsize=8, color=INK)
+    ax.set_xticks(xs, [b[0].replace(" (", "\n(") for b in bins], fontsize=8, color=INK2)
+    ax.set_xlim(-.2, len(bins) + .3)
+    ax.set_ylim(30, 100)
+    ax.set_ylabel("3-hour window hit (%)", fontsize=8, color=INK2)
+    ax.set_title("By how regular the person's workout time is", fontsize=10, color=INK, loc="left")
+    style(ax)
+    ax.grid(axis="y", color="#e6e6e6")
+    fig.suptitle("Model 2 (timing): regular people are easy for the tabular models; sequence models stay flat",
+                 x=.01, ha="left", fontsize=12, color=INK)
+    legend(fig)
+    fig.tight_layout(rect=(0, .06, 1, .93))
+    fig.savefig(out / "figures" / "hourly_analysis.png", dpi=200)
+    plt.close(fig)
+
+    md = f"""<!-- generated by diagnose.py (hourly_analysis) on the {len(idx):,} validation workout days -->
+
+![Hourly analysis](results/figures/hourly_analysis.png)
+
+**1. Where the timing accuracy comes from.** A zero-training rule, "this person's busiest 3 hours in the last 56 days", already hits {100 * hit[count_rule].mean():.1f}%. The release model hits {100 * hit[rel].mean():.1f}%, so machine learning adds about {100 * (hit[rel].mean() - hit[count_rule].mean()):.0f} points. Both hit on {both:,} days, only the release on {only_r:,} and only the rule on {only_c:,}. Timing is mostly the person's own usual workout hour.
+
+**2. Model by model:** the tabular models get the same 97 features and pick the same or an adjacent window as the release on 86–96% of days, so they score the same. The weekday same-hour rule sees only 8 same-weekday days and misses moved workout times. The sequence models pick the release's window on only {100 * np.mean(start['GRU'] == start[rel]):.0f}–{100 * np.mean(start['Transformer encoder'] == start[rel]):.0f}% of days and lose even to the zero-training rule (Test 4: they learned the average person).
+
+{chr(10).join(t1)}
+
+**3. Accuracy depends on the person, not only the model.** The tabular models rise steeply with routine regularity; the sequence models stay roughly flat because they do not use the person's own hours. The release model's edge over the zero-training rule is on irregular people ({100 * (hit[rel][bins[0][1]].mean() - hit[count_rule][bins[0][1]].mean()):+.1f} points on very irregular ones); on very regular people a simple count is already as good. Rows use people with at least 10 past workout hours.
+
+{chr(10).join(t2)}
+
+{chr(10).join(t3)}
+
+**4. Why the release still misses {100 * miss.mean():.0f}% of workout days ({miss.sum():,} days).** Most misses are days that are hard for any history-based model: irregular workout times, near misses caused by the fixed 3-hour width, and workouts at hours never seen in the person's history.
+
+{chr(10).join(t4)}
+
+Regularity is measured on the same 56-day history the models see. "Never seen" looks back 56 days only.
+"""
+    (out / "hourly_analysis.md").write_text(md)
+    print(md)
+
+
 if __name__ == "__main__":
     torch.set_num_threads(4)
     main()
+    hourly_analysis()
