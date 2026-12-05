@@ -1,8 +1,157 @@
-# Model exploration and comparison
+# Model comparison: is the current model the right choice?
 
-This study asks whether any other model would do better than the release models in [`final_next_day_workout`](../final_next_day_workout/README.md). It compares, under identical conditions, 7 other daily model families plus a retuned HGB, 3 other hourly families plus a retuned HGB, 3 rule baselines, and 3 sequence models trained on raw history. The answer is no: the release model is in the best group, and the reasons are visible in the raw data (section 7). The release itself (`model.joblib`, `metrics.json`, existing results) is not modified.
+**Scope.** 14 models and rules for the two stages of the app: Model 1 decides *whether* to remind tomorrow, Model 2 picks *which* 3-hour window. Same data, features, labels, tuning budget and decision rule for every model. Release files are untouched; its result is reproduced exactly ([details](#appendix)).
 
-## 1. The release result is reproduced exactly
+## TL;DR
+
+- **Keep the current model (HGB).** No alternative is meaningfully better on either stage; it is the most calibrated and among the smallest and fastest.
+- **Daily (Model 1): most models tie (±1 pt)** because they make the same decision on 92–95% of days. The signal is a simple habit (`rate_28` alone gets AP 0.72 vs 0.77).
+- **Timing (Model 2): deep sequence models lose 6–22 pts** because they learned the *average* person's workout time, not each person's. A no-training "person's busiest 3 hours" rule already beats GRU and CNN.
+- **The ceiling is the data, not the model.** Every model drops from ~85% to 66–69% right on coin-flip histories (Model 1), and 81% of Model 2 misses are people with irregular workout times.
+
+## Results at a glance
+
+![Scoreboard](results/figures/scoreboard.png)
+
+| Model | Model 1: daily F1 | Model 2: 3-hour window hit | Whole app: timed F1 | Takeaway |
+|---|---:|---:|---:|---|
+| **Release HGB (current)** | **76.4** | **77.4** | **59.2** | Keep: top on both stages, best calibrated, small and fast |
+| HGB, retuned | 76.6 ≈ | 76.0 ↓ | – | Tie; retuning adds nothing |
+| Random forest | 77.0 ↑ | 76.5 ↓ | – | Tie (↑ in 2022 only, not in CV); ~150× more nodes |
+| MLP | 76.6 ≈ | 77.3 ≈ | – | Tie; harder to explain |
+| Logistic regression | 76.1 ≈ | 76.6 ↓ | – | Daily tie; timing slightly worse |
+| k-NN | 76.2 ≈ | – | – | Tie; ~150× slower inference |
+| SVM (RBF) | 75.9 ≈ | – | – | Tie; worst ranking (AP) |
+| Decision tree | 75.6 ↓ | – | – | Slightly worse |
+| Gaussian naive Bayes | 73.8 ↓ | – | – | Worse; overconfident |
+| Weekday rules | 73.1 ↓ | 75.6 ≈ | 57.2 ↓ | Worse; ignore recent changes |
+| Always recommend | 61.6 ↓ | – | 45.1 ↓ | Worse; 2 of 3 reminders wasted |
+| Transformer (raw history) | 75.7 ≈ | 70.9 ↓ | 53.0 ↓ | Daily tie; timing much worse |
+| GRU (raw history) | 76.0 ≈ | 55.7 ↓ | 42.5 ↓ | Daily tie; timing much worse |
+| 1D-CNN (raw history) | 75.6 ≈ | 55.4 ↓ | 42.3 ↓ | Daily tie; timing much worse |
+
+2022 score period (post-hoc). ↓ / ≈ / ↑ = worse / no real difference / better than the current model (95% paired participant bootstrap). "–" = not applicable.
+
+## Model 1 (daily): why the scores look this way
+
+![Daily analysis](results/figures/daily_analysis.png)
+
+Share of days with the right reminder decision, by the person's recent activity (validation split, 2021-05 to 2022-01; scores here are lower than the 2022 numbers above because the periods differ):
+
+| Workout share in the last 28 days | Days | Actual workout rate | Release HGB (frozen config) | Logistic regression | Gaussian naive Bayes | Weekday routine rule | GRU (daily head) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Rarely (< 20%) | 361 | 15% | 85.3% | 84.5% | 85.3% | 83.9% | 85.0% |
+| Sometimes (20–40%) | 1,058 | 29% | 72.5% | 69.5% | 67.3% | 70.3% | 71.6% |
+| Half the days (40–60%) | 1,216 | 34% | 68.3% | 67.4% | 68.8% | 65.8% | 66.6% |
+| Often (60–80%) | 950 | 66% | 70.1% | 70.5% | 69.1% | 65.5% | 69.8% |
+| Almost daily (≥ 80%) | 528 | 83% | 83.3% | 83.7% | 84.1% | 79.7% | 83.7% |
+
+- **Easy days are easy for everyone.** People who rarely or almost always work out: 83–85% right for every learned model.
+- **Coin-flip histories are hard for everyone.** At 40–60% recent activity every learned model drops to 66–69%. No model fixes this; it is the data.
+- **What separates models is small:** weekday rule loses where the last week matters (adding `rate_7` closes 3.2 of its 3.5-pt gap); naive Bayes is overconfident (83% of predictions are <5% or >95%).
+
+<details>
+<summary><b>Model 1 tables: every model, and where the release model is wrong</b></summary>
+
+| Daily model | Daily F1 | Right decision (remind on workout day / silent on rest day) | Same decision as release |
+|---|---:|---:|---:|
+| HistGradientBoosting (tuned) | 71.9 | 72.5% | 92.9% |
+| k-nearest neighbors | 71.0 | 73.5% | 93.6% |
+| Random forest | 71.0 | 72.6% | 95.2% |
+| MLP (2 hidden layers) | 71.0 | 72.8% | 93.5% |
+| Logistic regression | 70.9 | 72.3% | 91.8% |
+| Decision tree | 70.9 | 72.8% | 95.0% |
+| SVM (RBF) | 70.8 | 73.1% | 93.8% |
+| Release HGB (frozen config) | 70.4 | 73.2% | – |
+| GRU (daily head) | 69.8 | 72.4% | 87.7% |
+| Gaussian naive Bayes | 69.3 | 71.9% | 86.0% |
+| Weekday routine rule | 65.8 | 70.3% | 88.0% |
+| Always recommend | 61.5 | 44.4% | 46.2% |
+
+| Why the release model is wrong (one day can fall in several rows) | Share of wrong days |
+|---|---:|
+| Coin-flip history: the person worked out on 40–60% of the last 28 days | 35% (these days are 30% of all days) |
+| The last week differs from the weekday habit (\|rate_7 − rate_weekday\| > 0.3) | 16% (vs 18% of right days; not a cause here) |
+| Thin history: fewer than 10 of the last 28 days recorded | 5% (vs 13% of right days; not a cause) |
+| Type of error | 587 reminders on rest days, 515 missed workout days |
+
+</details>
+
+## Model 2 (timing): why the scores look this way
+
+![Hourly analysis](results/figures/hourly_analysis.png)
+
+3-hour window hit by how regular the person's workout time is (validation workout days; people with ≥ 10 past workout hours):
+
+| How regular the person's workout time is (share of past workout hours in their busiest 3-hour band) | Days | Release HGB (frozen config) | Person's busiest 3 hours (no training) | Weekday same-hour rule | Transformer encoder | GRU |
+|---|---:|---:|---:|---:|---:|---:|
+| Very irregular (< 40%) | 558 | 59.5% | 50.7% | 52.0% | 50.9% | 44.8% |
+| Irregular (40–60%) | 739 | 66.2% | 65.0% | 58.6% | 62.9% | 51.7% |
+| Regular (60–80%) | 321 | 79.4% | 78.2% | 76.0% | 67.3% | 52.6% |
+| Very regular (≥ 80%) | 147 | 90.5% | 91.2% | 81.6% | 62.6% | 50.3% |
+
+- **Timing ≈ the person's usual hour.** "Busiest 3 hours in the last 56 days" (no training) hits 64.0%; the model adds ~4 pts, mostly for irregular people (+8.8 pts).
+- **Regular people are solved** (≈90% for HGB and the simple rule). **Sequence models stay flat** (GRU ~50%, Transformer ≤ 67%): they do not use personal history.
+- **Why the current model still misses 32%:** irregular workout times (81% of misses), near misses within 3 h (39%), hours never seen in the last 56 days (15%).
+
+<details>
+<summary><b>Model 2 tables: every timing model, history size, and miss breakdown</b></summary>
+
+| Timing model | 3-hour window hit | Same window as release | Window within 1 hour of release's |
+|---|---:|---:|---:|
+| HistGradientBoosting (tuned) | 67.8% | 88.5% | 96.4% |
+| Random forest | 67.8% | 83.2% | 93.7% |
+| Release HGB (frozen config) | 67.7% | – | – |
+| MLP (2 hidden layers) | 66.6% | 67.9% | 85.8% |
+| Logistic regression | 66.5% | 77.5% | 91.9% |
+| Person's busiest 3 hours (no training) | 64.0% | 55.2% | 79.1% |
+| Weekday same-hour rule | 60.1% | 46.4% | 76.4% |
+| Transformer encoder | 59.1% | 33.8% | 67.1% |
+| GRU | 48.9% | 17.5% | 46.3% |
+| 1D-CNN | 47.6% | 16.5% | 44.4% |
+
+| Past workout hours in the last 56 days | Days | Release hit |
+|---|---:|---:|
+| 0 | 9 | 22.2% |
+| 1–9 | 54 | 50.0% |
+| 10–29 | 288 | 62.2% |
+| 30 or more | 1,477 | 69.7% |
+
+| Why the release model misses (one day can fall in several rows) | Share of the release's misses |
+|---|---:|
+| The person's workout time is irregular (< 60% of past workout hours in one 3-hour band) | 81% |
+| Just outside: the nearest workout hour is within 3 hours of the window's centre | 39% |
+| The workout happened only at hours this person never worked out at in the last 56 days | 15% (vs 0.6% of hits) |
+| Little history (fewer than 10 past workout hours) | 6% |
+
+</details>
+
+## Root causes (verified by controlled tests)
+
+| Observation | Test (validation split) | Verdict |
+|---|---|---|
+| Good models tie | Same decision as release on 92–95% of days; rank correlation 0.97–1.00 | ✅ Confirmed |
+| Naive Bayes loses | Decorrelating features removes overconfidence (83% → 17% extreme) but recovers only 0.7 of 1.9 pts | ⚠️ Partly: overlap + its simple Gaussian model |
+| Weekday rule loses | Adding the last 7 days closes 3.2 of 3.5 pts | ✅ Confirmed |
+| Sequence models miss the time | Scores match the population average (ρ 0.85) more than the person (0.65); 50% vs 90% on very regular people | ✅ Confirmed |
+| Some people get F1 ≈ 0 | 17% workout days vs 68%; ~5 reminders vs ~140 | ✅ Measured |
+
+## Data limitations
+
+| Limitation | Measured | Impact |
+|---|---|---|
+| Rest labels are mostly inferred from watch wear | 47–58% of rest labels | An unlogged workout becomes a "rest" day; true error rate unknown |
+| Sparse history | Previous-day label unknown on 68% of days | Favors models that handle missing values (trees) |
+| Few evaluation people | 27 (validation), 24 (2022); 23 of 24 also in training | Wide intervals; new-user performance untested |
+| Drift over time | Workout rate 38.6% (train) → 44.4% (later) | Older data is less representative |
+| Person differences dominate | Release per-person daily F1 IQR 0.11–0.81 | Gains need a product change (e.g., personal cutoff), not a new model |
+| Evaluation caveats | 2022 period already viewed; tuning split overlaps CV folds 4–5 | Treat 2022 numbers as post-hoc |
+
+<a id="appendix"></a>
+## Appendix
+
+<details>
+<summary><b>Reproduction check: release metrics match exactly</b></summary>
 
 The release `train.py` was rerun from the two original parquet files (SHA-256 identical to the hashes recorded in `metrics.json`). Every score-period number matches the stored release metrics, and this study's own harness reproduces them again (see Rules).
 
@@ -17,36 +166,10 @@ The release `train.py` was rerun from the two original parquet files (SHA-256 id
 | Timed reminder F1 (day and window right) | 59.2% | 59.2% | yes |
 | Confusion counts (tp / fp / tn / fn / timed) | 1342 / 380 / 1854 / 449 / 1039 | 1342 / 380 / 1854 / 449 / 1039 | yes |
 
-## 2. Main findings
+</details>
 
-1. **No model clearly beats the release model.** On the daily stage, random forest, k-NN, MLP, SVM, logistic regression and a retuned HGB are within 0.6 points of the release model on timed reminder F1. This holds both in paired rolling CV (mean per-fold difference −0.6 to +0.1; none better in more than 3 of 5 folds) and post-hoc. Every one of their 95% paired-bootstrap intervals includes zero. On the hourly stage no model is better either. Random forest and logistic regression are slightly worse post-hoc (about −0.7 and −0.6, intervals just below zero). One edge case: on daily F1 alone (ignoring timing), random forest is +0.6 points in 2022 with an interval just above zero ([+0.04, +1.8]), but it is not ahead in CV (better in 2 of 5 folds, mean difference about 0) or on timed F1.
-2. **Some models are consistently worse.** Gaussian naive Bayes (−2.7 points in CV, worse in 5/5 folds; −2.7 [−5.6, −0.2] post-hoc), the weekday rules and always-recommend are worse in every CV fold and lower post-hoc. Naive Bayes is also poorly calibrated (Brier 0.25 vs 0.15). The decision tree is only slightly worse: −0.5 in CV, better in 2 of 5 folds, and −0.7 [−1.4, −0.1] post-hoc.
-3. **Sequence models on raw history learned the daily decision but not the timing.** Their daily heads are about one point behind on timed F1: −0.6 to −1.2 in CV, never better than the release in CNN or GRU folds, and inside the post-hoc interval. Their hourly heads are much worse: 3-hour window hit on workout days in CV is 38–46% vs 65%. End to end, the best one (the Transformer) is 6.1 points below the release model post-hoc ([−12.0, −1.3]) and 13 points below in CV. With 56 days of history and about 23k training days, the hand-built routine features carry the timing signal that these networks did not learn within the training budget used here (see Limitations).
-4. **Robustness is limited by participants, not by the model.** Timed F1 moves by about 3 points (SD) across the 5 CV time blocks for every model. The per-participant spread is much wider: for the release model, daily F1 has a median of 0.66 and an interquartile range of 0.11–0.81 over 21 participants. The same people are hard for every model. Per-person daily F1 has a Spearman correlation of at least 0.92 between any two models, and 4 participants are below F1 0.2 in all 13 models. Per-person F1 also tracks the always-recommend F1 (ρ ≥ 0.92), which is a proxy for how often the person works out.
-
-### At a glance
-
-![Model comparison at a glance](results/figures/scoreboard.png)
-
-One bar per model, longer is better. Left: did the daily model pick the right days (daily F1). Middle: when a reminder went out on a workout day, was the workout inside the 3-hour window. Right: the whole app, right day **and** right window. The number in brackets is the difference from the current model; "same" means that difference is within noise.
-
-## 3. How to read the scores
-
-The app makes two decisions, so there are two kinds of score:
-
-| Score | Question it answers | Release model |
-|---|---|---:|
-| Daily F1 | Did we pick the right days to send a reminder? | 76.4% |
-| 3-hour window hit | On flagged workout days, did the workout fall inside the suggested 3 hours? | 77.4% |
-| **Timed reminder F1** | Both at once: right day **and** right window. This is the release's selection target and the main comparison score here | **59.2%** |
-
-Daily F1 is higher because it ignores timing. All three come from the same model.
-
-## 4. Model 1 (daily): which model decides best whether to send a reminder?
-
-Every model gets the same 13 history features and the same timing model (the release hourly model), so only the daily decision differs.
-
-![Daily overview](results/figures/overview_daily.png)
+<details>
+<summary><b>Full numbers: Model 1 (CV, validation, post-hoc) and pros/cons</b></summary>
 
 **Numbers** (percent; CV = 5 rolling folds inside development, post-hoc = 2022 score period; Δ = observed difference with 95% paired participant-bootstrap interval):
 
@@ -81,13 +204,10 @@ Every model gets the same 13 history features and the same timing model (the rel
 | Weekday routine rule | No training, easy to explain. | Up to 3.5 points behind on daily F1. Misses routine changes (7C). |
 | Always recommend | Highest coverage (73%). | Only 33% of reminders succeed. |
 
-More detail: `results/figures/cv_daily.png` (each CV fold), `results/figures/posthoc_bootstrap_daily.png` (paired differences).
+</details>
 
-## 5. Model 2 (hourly): which model picks the 3-hour window best?
-
-Every model gets the same 97 hourly features, and the reminder decision is always the release daily model, so only the timing differs.
-
-![Hourly overview](results/figures/overview_hourly.png)
+<details>
+<summary><b>Full numbers: Model 2 and pros/cons</b></summary>
 
 **Numbers** (the daily cutoff is re-chosen on validation for each timing model, as in the release):
 
@@ -111,9 +231,10 @@ Every model gets the same 97 hourly features, and the reminder decision is alway
 | MLP | Ties on timed F1. | Lowest exact-hour hit among the learned models in CV. |
 | Weekday same-hour rule | Transparent. | 7 points lower window hit in CV. Misses moved workout times (7E). |
 
-More detail: `results/figures/cv_hourly.png`, `results/figures/posthoc_bootstrap_hourly.png`. Why the timing models score this way: section 7, "Why the timing (Model 2) results look this way".
+</details>
 
-## 6. End to end: release vs. sequence models that learn from raw history
+<details>
+<summary><b>Full numbers: end to end vs sequence models</b></summary>
 
 | Model | CV daily F1 | CV 3-h window hit, flagged workouts | CV coverage | CV timed F1 | CV Δ timed F1 vs release (folds better) | Validation timed F1 | Post-hoc timed F1 | Post-hoc Δ vs release [95% CI] |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -128,9 +249,10 @@ In the post-hoc period, the weekday rule with its own timing ("as in train.py") 
 |---|---|---|
 | 1D-CNN, GRU, Transformer | Learn from raw labels, observed and wear grids with no feature engineering. Daily heads come close to the release. | Timing is far worse. Results vary a lot between seeds (some CNN and GRU seeds collapsed). About 1–3.5 minutes to train each. The Transformer is best of the three but still −6 points. Why: 7D. |
 
-More detail: `results/figures/cv_end_to_end.png`, `results/figures/posthoc_bootstrap_sequence.png`.
+</details>
 
-## 7. Why the results come out this way, shown on the raw data
+<details>
+<summary><b>Raw-data examples (anonymized excerpts) behind each explanation</b></summary>
 
 Each case below shows an excerpt of the history a model actually receives, followed by the aggregate number that shows the case is typical. Examples are chosen by fixed rules in `explain.py` and anonymized: no participant IDs and no calendar dates; days are counted back from the forecast day (D-1 = yesterday).
 
@@ -300,17 +422,10 @@ The rule keeps the old habit; the learned models also weigh the most recent week
 
 Person F has 2 recorded workout days in these 8 weeks. With so few workouts no history feature rises high enough to pass the cutoff. The model stays silent and the person's F1 is close to 0. Every model reads the same sparse history, which is why per-person F1 ranks agree across models (Spearman ≥ 0.92) and 4 people stay below F1 0.2 under all 13 models. Raising the score for these people needs a different product rule (for example a lower personal cutoff or a weekly nudge), not a different classifier. Per-person values use the post-hoc score period.
 
-### Are these the real reasons? Controlled tests
+</details>
 
-The examples above show what the data looks like. The tests below check each explanation by changing one thing and measuring whether the gap closes. All of them run on the validation split (`diagnose.py`), so the post-hoc period is not used again.
-
-| Explanation | Test | Verdict |
-|---|---|---|
-| A. Good daily models tie because they read the same signal | They make the same reminder decision as the release model on 92–95% of days. Their probability ranks correlate 0.97–1.00 with the release (SVM 0.87) | **Confirmed** |
-| B. Naive Bayes loses because its features overlap | Removing the overlap (PCA whitening) removes the overconfidence: extreme predictions fall from 83% to 17% and Brier from 0.281 to 0.201. But timed F1 only recovers from 49.4 to 50.1 (release 51.3) | **Partly confirmed.** Overlap causes the overconfidence. The remaining gap comes from naive Bayes' simple per-class Gaussian model, which cannot represent interactions between features |
-| C. The weekday rule loses because it ignores the last week | Adding `rate_7` to the rule raises timed F1 from 47.8 to 51.0, closing 3.2 of the 3.5-point gap. The release advantage grows with disagreement between the recent week and the weekday history (+2.4 → +4.5 points) | **Confirmed** |
-| D. Sequence models miss the time because they learned the average person | Their hourly scores resemble the population average (ρ 0.85–0.87 for GRU and CNN) more than the person's own hours (0.65–0.67). On very regular people the release hits 90.5%, GRU 50.3% and CNN 46.3%. A zero-training "this person's busiest 3 hours" rule (63.9%) beats GRU and CNN | **Confirmed** |
-| F. Hard people get no reminders because they rarely work out | Measured in F: 17% workout days vs 68%, mean highest probability 0.51 vs 0.87, about 5 reminders vs 140 | **Measured directly** |
+<details>
+<summary><b>Controlled tests: full tables</b></summary>
 
 ### Test 1. Do the good daily models tie because they make the same decisions?
 
@@ -370,55 +485,10 @@ All six alternatives agree with the release on the same day for 83% of days. On 
 | Population's busiest 3 hours, same for everyone | 28.7% | 37.4% | – | – |
 | This person's busiest 3 hours (simple count) | 63.9% | 91.2% | – | – |
 
-### Why the timing (Model 2) results look this way
+</details>
 
-![Hourly analysis](results/figures/hourly_analysis.png)
-
-**1. Where the timing accuracy comes from.** A zero-training rule, "this person's busiest 3 hours in the last 56 days", already hits 64.0%. The release model hits 67.7%, so machine learning adds about 4 points. Both hit on 1,064 days, only the release on 174 and only the rule on 106. Timing is mostly the person's own usual workout hour.
-
-**2. Model by model:** the tabular models get the same 97 features and pick the same or an adjacent window as the release on 86–96% of days, so they score the same. The weekday same-hour rule sees only 8 same-weekday days and misses moved workout times. The sequence models pick the release's window on only 18–34% of days and lose even to the zero-training rule (Test 4: they learned the average person).
-
-| Timing model | 3-hour window hit | Same window as release | Window within 1 hour of release's |
-|---|---:|---:|---:|
-| HistGradientBoosting (tuned) | 67.8% | 88.5% | 96.4% |
-| Random forest | 67.8% | 83.2% | 93.7% |
-| Release HGB (frozen config) | 67.7% | – | – |
-| MLP (2 hidden layers) | 66.6% | 67.9% | 85.8% |
-| Logistic regression | 66.5% | 77.5% | 91.9% |
-| Person's busiest 3 hours (no training) | 64.0% | 55.2% | 79.1% |
-| Weekday same-hour rule | 60.1% | 46.4% | 76.4% |
-| Transformer encoder | 59.1% | 33.8% | 67.1% |
-| GRU | 48.9% | 17.5% | 46.3% |
-| 1D-CNN | 47.6% | 16.5% | 44.4% |
-
-**3. Accuracy depends on the person, not only the model.** The tabular models rise steeply with routine regularity; the sequence models stay roughly flat because they do not use the person's own hours. The release model's edge over the zero-training rule is on irregular people (+8.8 points on very irregular ones); on very regular people a simple count is already as good. Rows use people with at least 10 past workout hours.
-
-| How regular the person's workout time is (share of past workout hours in their busiest 3-hour band) | Days | Release HGB (frozen config) | Person's busiest 3 hours (no training) | Weekday same-hour rule | Transformer encoder | GRU |
-|---|---:|---:|---:|---:|---:|---:|
-| Very irregular (< 40%) | 558 | 59.5% | 50.7% | 52.0% | 50.9% | 44.8% |
-| Irregular (40–60%) | 739 | 66.2% | 65.0% | 58.6% | 62.9% | 51.7% |
-| Regular (60–80%) | 321 | 79.4% | 78.2% | 76.0% | 67.3% | 52.6% |
-| Very regular (≥ 80%) | 147 | 90.5% | 91.2% | 81.6% | 62.6% | 50.3% |
-
-| Past workout hours in the last 56 days | Days | Release hit |
-|---|---:|---:|
-| 0 | 9 | 22.2% |
-| 1–9 | 54 | 50.0% |
-| 10–29 | 288 | 62.2% |
-| 30 or more | 1,477 | 69.7% |
-
-**4. Why the release still misses 32% of workout days (590 days).** Most misses are days that are hard for any history-based model: irregular workout times, near misses caused by the fixed 3-hour width, and workouts at hours never seen in the person's history.
-
-| Why the release model misses (one day can fall in several rows) | Share of the release's misses |
-|---|---:|
-| The person's workout time is irregular (< 60% of past workout hours in one 3-hour band) | 81% |
-| Just outside: the nearest workout hour is within 3 hours of the window's centre | 39% |
-| The workout happened only at hours this person never worked out at in the last 56 days | 15% (vs 0.6% of hits) |
-| Little history (fewer than 10 past workout hours) | 6% |
-
-Regularity is measured on the same 56-day history the models see. "Never seen" looks back 56 days only.
-
-## 8. Cost
+<details>
+<summary><b>Cost: training time, inference time, model size</b></summary>
 
 Training time is one fit on the release training split, on an 8-core laptop CPU. Inference is the time to score 1,000 days; hourly models score 24 rows per day.
 
@@ -442,14 +512,20 @@ Training time is one fit on the release training split, on an 8-core laptop CPU.
 
 The release daily and hourly HGB settings train in about 0.3 s and 8 s.
 
-## 9. Robustness and distributions
+</details>
+
+<details>
+<summary><b>Robustness and distributions (CV folds, per participant, bootstrap)</b></summary>
 
 - **Across time:** `results/figures/cv_daily.png`, `cv_hourly.png` and `cv_end_to_end.png` show each fold as a dot with the mean ± SD. The fold blocks are in `results/cv_blocks.csv`. Each block has about 2,700 labeled days and 25–39 people.
 - **Across participants (post-hoc):** `results/figures/posthoc_people_*.png` shows one dot per participant. Per-person means are unweighted, so they differ from the pooled numbers above. A person's window hit is shown only when at least 5 of their workout days were flagged. In every model a few participants sit near F1 = 0: low-activity people for whom the gate rarely fires.
 - **Paired bootstrap (post-hoc):** `results/figures/posthoc_bootstrap_*.png` and `results/posthoc_bootstrap.csv` resample participants with the same draws for every model. They give the 95% interval of each model's difference from the release model and the share of resamples in which it is better.
 - **Across seeds:** for the sequence models, `validation_results.csv` and `posthoc_results.csv` report the SD over 3 seeds, and `validation_grid.csv` lists every seed.
 
-## 10. Rules this study follows
+</details>
+
+<details>
+<summary><b>Study rules (labels, selection, freezing, parity gates, privacy)</b></summary>
 
 - **The same labels and features as the release.** `common.py` imports `make_table`, `score`, `choose_cut`, `window_truth`, `bootstrap`, `select_window` and the feature code from the release. Labels are never rewritten. CV folds call the release `outcomes()` with fold-specific split dates, and this is verified to reproduce the release labels exactly. The 13 daily and 97 hourly history features are used.
 - **The same decision rule for every model.** The cutoff is the `choose_cut` maximum of timed reminder F1 on the validation split, exactly as in the release. The timing rule is the release's `select_window`. Daily F1 at each model's own max-F1 cutoff is also reported (`max_f1_at_own_cutoff`).
@@ -458,7 +534,10 @@ The release daily and hourly HGB settings train in about 0.3 s and 8 s.
 - **Parity gates.** The release settings reproduce the release validation cutoff (0.474199) and timed F1 (51.29%) exactly. In the score period they reproduce the release confusion counts (tp 1342, fp 380, timed 1039). The weekday-baseline and always-recommend rows also match `metrics.json` exactly.
 - **No participant-level data is committed.** Per-person results use shuffled labels (Person 1..N, mapping not saved), without day counts. They are computed only for people with at least 20 labeled days and at least 5 workouts (21 of 24 people in the score period). Data, caches and fitted models live in `data/` (git-ignored).
 
-## 11. Limitations
+</details>
+
+<details>
+<summary><b>Limitations (full)</b></summary>
 
 - **Tuning overlaps CV.** Configurations were tuned on the validation split (2021-05-22 to 2022-01-05). That overlaps the test blocks of CV folds 4–5, and folds 1–3 fit on data before it. The CV therefore measures stability over time of already-chosen configurations, not an untouched estimate.
 - **The score period is post-hoc.** It was viewed in earlier release work.
@@ -469,7 +548,10 @@ The release daily and hourly HGB settings train in about 0.3 s and 8 s.
 - **The weekday same-hour rule in Model 2** picks its window from float64 sums. The release `habit()` uses float32, which breaks a few near-ties differently. The end-to-end "as in train.py" row follows the release exactly and matches its counts.
 - **Hourly-stage rows share the release daily gate**, so their daily AP, ROC-AUC and Brier are left blank. Use the hourly AP instead.
 
-## 12. Reproduce
+</details>
+
+<details>
+<summary><b>Reproduce</b></summary>
 
 Use Python 3.13 with the pinned packages in `../final_next_day_workout/requirements.txt`, plus `pyarrow`, `torch` 2.15 and `matplotlib`. The versions used are recorded in `frozen.json`.
 
@@ -480,7 +562,7 @@ python develop.py ROUTINE.parquet SENSORS.parquet
 python posthoc.py ROUTINE.parquet SENSORS.parquet
 # 3) raw-data explanations and overview charts (reads the cache and frozen models)
 python explain.py
-python diagnose.py
+python diagnose.py   # controlled tests + Model 1/2 analyses
 # optional plumbing check on the already-used validation split
 python posthoc.py ROUTINE.parquet SENSORS.parquet --period threshold --out /tmp/dry/results
 ```
@@ -497,3 +579,5 @@ The cache (features, fitted models, finished stages) goes to `../../data/model_c
 | `diagnose.py` | Controlled tests of each explanation and the timing analysis, on the validation split (`results/diagnostics.md`, `results/hourly_analysis.md`) |
 | `explain.py` | Raw-data examples for section 7 (`results/explain_examples.md`, `explain_*.png`) and the overview charts |
 | `results/` | Aggregated CSVs and figures only |
+
+</details>
