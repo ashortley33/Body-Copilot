@@ -265,12 +265,12 @@ def hourly_analysis(cache=HERE.parents[1] / "data" / "model_comparison_cache", o
         ax.plot(xs, v, color=c, lw=2, ls=ls, marker="o", markersize=6)
         nudge = {rel: -2.5, count_rule: 3}.get(n, 0)  # keep the two top labels apart
         ax.text(xs[-1] + .08, v[-1] + nudge, n.replace(" (no training)", " (no training)"), va="center", fontsize=8, color=INK)
+    style(ax)
     ax.set_xticks(xs, [b[0].replace(" (", "\n(") for b in bins], fontsize=8, color=INK2)
     ax.set_xlim(-.2, len(bins) + .3)
     ax.set_ylim(30, 100)
     ax.set_ylabel("3-hour window hit (%)", fontsize=8, color=INK2)
     ax.set_title("By how regular the person's workout time is", fontsize=10, color=INK, loc="left")
-    style(ax)
     ax.grid(axis="y", color="#e6e6e6")
     fig.suptitle("Model 2 (timing): regular people are easy for the tabular models; sequence models stay flat",
                  x=.01, ha="left", fontsize=12, color=INK)
@@ -305,7 +305,107 @@ Regularity is measured on the same 56-day history the models see. "Never seen" l
     print(md)
 
 
+def daily_analysis(cache=HERE.parents[1] / "data" / "model_comparison_cache", out=HERE / "results"):
+    """Which days each daily model gets right, by how active the person has been recently."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from figures import INK, INK2, KIND, kind, legend, style
+    meta, daily, hourly, truth, grid = load(cache)
+    models, frozen = cache / "models", json.loads((HERE / "frozen.json").read_text())
+    va = (meta.split.eq("threshold") & meta.label.notna()).to_numpy()
+    vy, X = meta.label.to_numpy()[va], daily[va]
+    rel = "Release HGB (frozen config)"
+    p = {rel: joblib.load(models / "release_daily.joblib").predict_proba(X)[:, 1]}
+    cuts = {}
+    for n in GOOD + ["Decision tree", "Gaussian naive Bayes"]:
+        show = "HistGradientBoosting (tuned)" if n == HGB else n
+        p[show], cuts[show] = joblib.load(models / f"daily_{slug(n)}.joblib").predict_proba(X)[:, 1], frozen["daily"][n]["cutoff"]
+    p["Weekday routine rule"], cuts["Weekday routine rule"] = X[:, F("rate_weekday")], frozen["daily"]["Weekday routine rule"]["cutoff"]
+    info = frozen["sequence"]["GRU"]
+    net = SEQUENCE["GRU"](info["config"]["width"])
+    net.load_state_dict(torch.load(models / f"seq_gru_{info['config_index']}_{info['seeds'][0]}.pt"))
+    p["GRU (daily head)"] = seq_predict(net, np.asarray(grid[np.flatnonzero(va)]))[0]
+    cuts["GRU (daily head)"] = info["cutoffs"][str(info["seeds"][0])]["daily"]
+    p["Always recommend"], cuts["Always recommend"] = np.ones(len(vy)), 1.0
+    cuts[rel] = json.loads((HERE.parent / "final_next_day_workout" / "metrics.json").read_text())["cutoff"]
+    gate = {n: p[n] >= cuts[n] for n in p}
+    right = {n: gate[n] == (vy == 1) for n in p}
+    f1 = {n: score(vy, gate[n], np.ones(len(vy), bool), np.ones(len(vy), bool))["f1"] for n in p}
+
+    r28, r7, rw = X[:, F("rate_28")], X[:, F("rate_7")], X[:, F("rate_weekday")]
+    bins = [("Rarely (< 20%)", r28 < .2), ("Sometimes (20–40%)", (r28 >= .2) & (r28 < .4)),
+            ("Half the days (40–60%)", (r28 >= .4) & (r28 < .6)), ("Often (60–80%)", (r28 >= .6) & (r28 < .8)),
+            ("Almost daily (≥ 80%)", r28 >= .8)]
+    order = sorted(p, key=lambda n: -f1[n])
+    t1 = ["| Daily model | Daily F1 | Right decision (remind on workout day / silent on rest day) | Same decision as release |", "|---|---:|---:|---:|"]
+    for n in order:
+        same = "–" if n == rel else f"{100 * np.mean(gate[n] == gate[rel]):.1f}%"
+        t1.append(f"| {n} | {100 * f1[n]:.1f} | {100 * right[n].mean():.1f}% | {same} |")
+    show_models = [rel, "Logistic regression", "Gaussian naive Bayes", "Weekday routine rule", "GRU (daily head)"]
+    t2 = ["| Workout share in the last 28 days | Days | Actual workout rate | " + " | ".join(show_models) + " |",
+          "|---|---:|---:|" + "---:|" * len(show_models)]
+    for label, mk in bins:
+        t2.append(f"| {label} | {mk.sum():,} | {100 * vy[mk].mean():.0f}% | " + " | ".join(f"{100 * right[n][mk].mean():.1f}%" for n in show_models) + " |")
+    wrong = ~right[rel]
+    fp, fn = wrong & (vy == 0), wrong & (vy == 1)
+    mid = (r28 >= .4) & (r28 < .6)
+    change = np.abs(r7 - rw) > .3
+    thin = X[:, F("count_28")] < 10
+    t3 = ["| Why the release model is wrong (one day can fall in several rows) | Share of wrong days |", "|---|---:|",
+          f"| Coin-flip history: the person worked out on 40–60% of the last 28 days | {100 * mid[wrong].mean():.0f}% (these days are {100 * mid.mean():.0f}% of all days) |",
+          f"| The last week differs from the weekday habit (\\|rate_7 − rate_weekday\\| > 0.3) | {100 * change[wrong].mean():.0f}% (vs {100 * change[~wrong].mean():.0f}% of right days; not a cause here) |",
+          f"| Thin history: fewer than 10 of the last 28 days recorded | {100 * thin[wrong].mean():.0f}% (vs {100 * thin[~wrong].mean():.0f}% of right days; not a cause) |",
+          f"| Type of error | {fp.sum():,} reminders on rest days, {fn.sum():,} missed workout days |"]
+
+    fig, axes = plt.subplots(1, 2, figsize=(15, 5.6), gridspec_kw=dict(width_ratios=[1, 1.15]))
+    ax = axes[0]
+    for y, n in enumerate(reversed(order)):
+        v = 100 * f1[n]
+        c = KIND["Sequence model (raw history)"] if n.startswith("GRU") else KIND[kind(n)]
+        ax.barh(y, v, height=.62, color=c, alpha=1 if n == rel else .75)
+        ax.text(v + 1, y, f"{v:.1f}", va="center", fontsize=8, color=INK, fontweight="bold" if n == rel else None)
+    ax.set_yticks(range(len(order)), list(reversed(order)), fontsize=8.5, color=INK)
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("Daily F1 on validation days (%)", fontsize=8, color=INK2)
+    ax.set_title("Each daily model, all validation days", fontsize=10, color=INK, loc="left")
+    style(ax)
+    ax = axes[1]
+    xs = np.arange(len(bins))
+    lines = [(rel, KIND["Release model"], "-"), ("Logistic regression", KIND["Classical model"], "-"),
+             ("Gaussian naive Bayes", "#6a4ce2", "-"), ("Weekday routine rule", "#9c9c9c", "-"),
+             ("GRU (daily head)", KIND["Sequence model (raw history)"], "-")]
+    for n, c, ls in lines:
+        v = [100 * right[n][mk].mean() for _, mk in bins]
+        ax.plot(xs, v, color=c, lw=2, ls=ls, marker="o", markersize=6, label=n)
+    style(ax)
+    ax.set_xticks(xs, [b[0].replace(" (", "\n(") for b in bins], fontsize=8, color=INK2)
+    ax.legend(fontsize=8, frameon=False, labelcolor=INK, loc="upper center")
+    ax.set_ylabel("Right reminder decision (%)", fontsize=8, color=INK2)
+    ax.set_title("By how often the person worked out in the last 28 days", fontsize=10, color=INK, loc="left")
+    ax.grid(axis="y", color="#e6e6e6")
+    fig.suptitle("Model 1 (daily): clear histories are easy for every model; coin-flip histories are hard for all",
+                 x=.01, ha="left", fontsize=12, color=INK)
+    legend(fig)
+    fig.tight_layout(rect=(0, .06, 1, .93))
+    fig.savefig(out / "figures" / "daily_analysis.png", dpi=200)
+    plt.close(fig)
+    md = f"""<!-- generated by diagnose.py (daily_analysis) on the {len(vy):,} validation days -->
+
+![Daily analysis](results/figures/daily_analysis.png)
+
+{chr(10).join(t1)}
+
+{chr(10).join(t2)}
+
+{chr(10).join(t3)}
+"""
+    (out / "daily_analysis.md").write_text(md)
+    print(md)
+
+
 if __name__ == "__main__":
     torch.set_num_threads(4)
     main()
     hourly_analysis()
+    daily_analysis()
