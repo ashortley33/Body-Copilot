@@ -52,7 +52,7 @@ The system needs no stated preferences and no extra sensors. Every feature for d
 
 ![Body Copilot pipeline](docs/pipeline.png)
 
-<sub>The night before Friday, Jan 7, 2022: (a) Body Copilot reads the last four weeks of workouts. (b) Model 1 gives 64.6%, above the 47.4% cutoff, so a reminder is sent. (c) Model 2 scores all 24 hours and picks the three-hour window with the largest total. (d) It suggests 2–5 PM, best time 3 PM. The person worked out at 3 and 4 PM.</sub>
+<sub>A real forecast for Friday, Jan 7, 2022. ① Body Copilot reads the last four weeks of workouts. ② Model 1 gives 64.6%, above the 47.4% cutoff, so a reminder is sent. ③ Model 2 scores all 24 hours and picks the three-hour window with the largest total. ④ The reminder suggests 2–5 PM, best time 3 PM, and the person worked out at 3 and 4 PM.</sub>
 
 <br>
 
