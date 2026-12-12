@@ -1,4 +1,5 @@
 """Synthetic regression checks for the wear rule, causal histories and the packaged predictor."""
+import argparse
 from pathlib import Path
 
 import joblib
@@ -22,7 +23,14 @@ def sample():
     return rows, dates
 
 
-def check():
+def check(bundle_path=None):
+    if bundle_path is None:
+        bundle_path = Path("retrained/model.joblib")
+        legacy_path = Path(__file__).with_name("model.joblib")
+        if not bundle_path.is_file() and legacy_path.is_file():
+            bundle_path = legacy_path
+    if not bundle_path.is_file():
+        raise FileNotFoundError(f"Missing model bundle at {bundle_path}. Run train.py first or pass --bundle PATH.")
     rows,dates = sample()
     cal = person_calendar(rows)
     grid,slots,_,_,_,confirmed,original = cal
@@ -40,7 +48,7 @@ def check():
         np.testing.assert_equal(dx,day)
         np.testing.assert_equal(hx,hour)
     assert select_window(np.ones((1,24)))[0][0]==0
-    bundle=joblib.load(Path(__file__).with_name("model.joblib"))
+    bundle=joblib.load(bundle_path)
     cold=predict(bundle,rows.iloc[:0],dates[0])
     assert cold["history_days"]==0 and 0<=cold["workout_probability"]<=1
     output=predict(bundle,rows,dates[-1]+pd.Timedelta("1d"))
@@ -52,4 +60,6 @@ def check():
 
 
 if __name__=="__main__":
-    check()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bundle", type=Path, help="Model bundle produced by train.py")
+    check(parser.parse_args().bundle)
