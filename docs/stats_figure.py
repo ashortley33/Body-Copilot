@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
 plt.rcParams.update({"font.family": ["Helvetica", "DejaVu Sans"], "font.size": 11})
-BLUE, ORG, INK, MID, FAINT = "#1f4e79", "#d2691e", "#111827", "#6b7280", "#9ca3af"
+BLUE, ORG, INK, MID, FAINT = "#175A86", "#D9822B", "#112C3D", "#455D6A", "#8A9AA3"
 
 W, H = 12, 2.6
 fig = plt.figure(figsize=(W, H))
@@ -16,7 +16,7 @@ ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 120); ax.set_ylim(0, 26); ax.axi
 
 
 def box(x, y, w, h):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1.6", fc="white", ec="#d1d5db", lw=.8))
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1.6", fc="white", ec="#C9D5DB", lw=.8))
 
 
 CW, GAP = 37.3, 3.0

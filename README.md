@@ -77,9 +77,10 @@ The system needs no stated preferences and no extra sensors. Every feature for d
 | | Body Copilot | Weekday rule | Always remind |
 |---|---:|---:|---:|
 | **Daily F1** (Model 1) | **76.4%** | 73.1% | 61.6% |
-| Daily accuracy | **79.4%** | – | – |
+| Daily accuracy | **79.4%** | 77.4% | 44.5% |
 | Reminders sent on rest days | **380 / 2,234** | – | 2,234 / 2,234 |
 | Workout days with a correctly timed window | **58.0%** | 53.9% | – |
+| Test days correct overall (rest predicted, or workout inside the window) | **71.9%** | – | – |
 
 On the workout days Model 1 flagged correctly, Model 2's **three-hour window contained the workout 77.4%** of the time. Its **single best hour was correct 60.8%** of the time.
 
