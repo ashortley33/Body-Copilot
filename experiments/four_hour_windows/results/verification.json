@@ -1,0 +1,10 @@
+{
+  "forecast_days": 4902,
+  "raw_candidate_labels_checked": 8211,
+  "daily_training_boundaries_checked": 208,
+  "summary_rows_checked": 8,
+  "source_hashes_unchanged": true,
+  "target_labels_and_daily_gate_unchanged": true,
+  "unknown_training_windows_excluded": 631,
+  "fresh_confirmation": false
+}

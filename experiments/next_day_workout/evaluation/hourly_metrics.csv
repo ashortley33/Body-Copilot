@@ -1,0 +1,3 @@
+n_hour_labels,positive_hours,positive_rate,average_precision,roc_auc,brier_score,model,features,score_participants,score_dates
+51024,4679,0.0917019441831295,0.20107047442813955,0.7487556286768366,0.08009479014987923,previous_day_only,79,24,2126
+51024,4679,0.0917019441831295,0.4934821722544366,0.8758079307578472,0.061382287978807286,previous_day_plus_routine_context,97,24,2126

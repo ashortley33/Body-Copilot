@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Model comparison. Selection used train and validation only. Window hit = share of reminded workout days whose 3-hour window contains the workout (timing models gated by our daily model). Bold = best, underline = second best per accuracy column. $^{*}$Post-hoc, already-viewed period (2022-01-06 to 2022-09-11); never used for any choice.}
+\label{tab:model-comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrlll}
+\toprule
+Model & Family & Daily F1 CV mean (min--max) & Window hit val & Daily F1 2022$^{*}$ & Window hit 2022$^{*}$ & Same daily call as ours (\%) & Train time (s) & Size (trees or params) & Handles missing values & Pros & Cons \\
+\midrule
+Random forest & Classical ML & \textbf{70.7 (68.6--73.1)} & \textbf{72.8} & \textbf{77.0} & 76.5 & 95.2 & 0.62 + 23.7 & 300 + 100 trees & Native & Robust, no imputation & Large: $\sim$100$\times$ more nodes \\
+HGB (ours) & Ours & \textbf{70.7 (68.3--73.4)} & \textbf{72.8} & \underline{76.4} & \textbf{77.4} & 100.0 & 0.17 + 8.6 & 100 + 120 trees & Native & Top on both stages, small & Less transparent than linear \\
+Logistic regression & Classical ML & \underline{70.3 (68.2--72.2)} & \underline{72.1} & 76.1 & \underline{76.6} & 91.8 & 0.03 + 1.8 & 24 + 98 params & Imputed + flag & Interpretable, fast & Linear only, needs imputation \\
+Transformer & Deep & 70.2 (68.6--72.0) & 60.1 & 75.7 & 70.9 & 90.0 & 200 & 76,953 params & Mask channel & Learns from raw history & Slowest, weaker personal timing \\
+\midrule
+Weekday rule & Baseline & 66.2 (62.4--69.6) & 66.7 & 73.1 & 75.6 & 88.0 & 0 & rule & By design & No training, transparent & Ignores recent changes \\
+Random & Baseline & 61.2 (58.4--63.8) & 25.1 & 61.1 & 21.4 & 46.5 & 0 & rule & Not needed & Chance-level reference & No signal by design \\
+\bottomrule
+\end{tabular}}
+\end{table*}

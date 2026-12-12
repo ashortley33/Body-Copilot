@@ -1,0 +1,6 @@
+dataset_input/
+outputs/
+results/
+retrained/
+evaluation/daily_predictions.csv
+evaluation/score_predictions.parquet

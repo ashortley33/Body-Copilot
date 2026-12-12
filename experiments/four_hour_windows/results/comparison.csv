@@ -1,0 +1,9 @@
+phase,model,workout_days,people,hits,coverage,gated_hits,daily_alerts
+test,direct_four_hour,176,21,99,0.5625,64,197
+test,fixed_earlier_window,176,21,60,0.3409090909090909,35,197
+test,personal_hour_habit,176,21,102,0.5795454545454546,65,197
+test,workout_days_expanding,176,21,103,0.5852272727272727,65,197
+validation,direct_four_hour,136,23,92,0.6764705882352942,53,126
+validation,fixed_earlier_window,136,23,71,0.5220588235294118,41,126
+validation,personal_hour_habit,136,23,93,0.6838235294117647,54,126
+validation,workout_days_expanding,136,23,85,0.625,54,126
