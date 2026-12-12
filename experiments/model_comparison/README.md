@@ -1,18 +1,32 @@
-# Supplementary: model comparison
+# Model comparison (paper Table 1)
 
-Is gradient boosting (HGB) the right choice? We compared it with 13 alternative models and rules. Every model used the same data, features, labels, tuning budget and decision rule, and was scored on the 2022 test period.
+Why gradient boosting? Before the test period, we compared Body Copilot with other models on the same days, using five rolling, time-ordered cross-validation folds. Every timing model runs behind the same Model 1 decision.
 
-| Model | Model 1: daily F1 | Model 2: 3-hour window hit |
-|---|---:|---:|
-| **HGB (Body Copilot)** | **76.4** | **77.4** |
-| Random forest | 77.0 | 76.5 |
-| MLP | 76.6 | 77.3 |
-| Logistic regression | 76.1 | 76.6 |
-| Transformer (raw history) | 75.7 | 70.9 |
-| GRU / 1D-CNN (raw history) | 76.0 / 75.6 | 55.7 / 55.4 |
-| Weekday rule | 73.1 | 75.6 |
-| Always recommend | 61.6 | – |
+| Model | Daily F1 (%) | Window hit (%) | Size (M1 / M2) |
+|---|---:|---:|---|
+| **HGB (ours)** | **70.7** | **68.9** | **1,700 / 3,480 nodes** |
+| Random forest | 70.7 | 68.8 | 256,688 / 150,292 nodes |
+| Logistic regression | 70.3 | 68.3 | 24 / 98 weights |
+| SVM | 70.7 | – | – |
+| MLP | 70.7 | – | – |
+| Transformer | 70.2 | 50.1 | – |
+| 1D-CNN | – | 48.4 | – |
+| GRU | – | 41.1 | – |
+| Personal weekday rule | 66.2 | 64.3 | rule |
+| Busiest-past-hours rule | – | 65.0 | rule |
+| Random | 61.2 | 24.0 | – |
 
-**Takeaway.** The classical models tie on the daily decision, because the signal is a simple weekly routine. Deep sequence models do much worse at timing, because they learn the average person's schedule rather than each individual's. HGB is kept.
+- **Daily decision:** the learned models tie at about 70% F1, about 4 points above the weekday rule.
+- **Timing:** HGB, random forest and logistic regression, all using the same 97 features, tie at 68–69%. Transformer, 1D-CNN and GRU models reading the raw 56-day × 24-hour history reach only 41–50%, below the simple rules.
+- **Why HGB:** among the tied models, HGB uses about 150× (daily) and 43× (hourly) fewer tree nodes than random forest. Unlike logistic regression, it handles missing values without imputation.
 
-Reproduce with `pip install -r requirements.txt`, then `python develop.py ROUTINE.parquet SENSORS.parquet` followed by `python posthoc.py ROUTINE.parquet SENSORS.parquet`. Results are written to `results/*.csv`.
+## Reproduce
+
+Put the two OpenMHC-XS parquet files in `../../data/`, then run:
+
+```sh
+pip install -r requirements.txt
+python develop.py ROUTINE.parquet SENSORS.parquet   # tuning + 5 rolling CV folds, writes frozen.json
+python posthoc.py ROUTINE.parquet SENSORS.parquet
+python neurips_data.py                               # Table 1 numbers -> results/neurips/cv_scores.csv, cost.csv
+```

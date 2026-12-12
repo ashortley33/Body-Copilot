@@ -1,4 +1,4 @@
-"""Numbers for the NeurIPS-style comparison figures (step 1 of 2; neurips_figures.py plots only these CSVs).
+"""Numbers for paper Table 1 (results/neurips/cv_scores.csv, cost.csv) and related CSVs.
 
 Read-only: loads the hash-frozen models in the cache and the saved CV/post-hoc CSVs; nothing is retuned
 and no frozen file is written. New computations are inference only, plus:
@@ -58,7 +58,7 @@ def rates(c):
 
 
 def busiest(grid):
-    return grid[:, 0].sum(axis=1).astype(float) + 1e-6   # as diagnose.hourly_analysis(): person's own 56-day counts
+    return grid[:, 0].sum(axis=1).astype(float) + 1e-6   # person's own 56-day counts
 
 
 def main():
