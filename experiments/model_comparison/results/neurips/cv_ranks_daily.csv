@@ -1,0 +1,31 @@
+fold,model,rank,stage,metric
+1,HGB (ours),1.0,daily,f1
+1,Logistic regression,3.0,daily,f1
+1,Random forest,2.0,daily,f1
+1,Transformer,4.0,daily,f1
+1,Weekday rule,5.0,daily,f1
+1,Random,6.0,daily,f1
+2,HGB (ours),1.0,daily,f1
+2,Logistic regression,3.0,daily,f1
+2,Random forest,2.0,daily,f1
+2,Transformer,4.0,daily,f1
+2,Weekday rule,5.0,daily,f1
+2,Random,6.0,daily,f1
+3,HGB (ours),3.0,daily,f1
+3,Logistic regression,4.0,daily,f1
+3,Random forest,2.0,daily,f1
+3,Transformer,1.0,daily,f1
+3,Weekday rule,5.0,daily,f1
+3,Random,6.0,daily,f1
+4,HGB (ours),2.0,daily,f1
+4,Logistic regression,3.0,daily,f1
+4,Random forest,1.0,daily,f1
+4,Transformer,4.0,daily,f1
+4,Weekday rule,5.0,daily,f1
+4,Random,6.0,daily,f1
+5,HGB (ours),3.0,daily,f1
+5,Logistic regression,1.0,daily,f1
+5,Random forest,4.0,daily,f1
+5,Transformer,2.0,daily,f1
+5,Weekday rule,5.0,daily,f1
+5,Random,6.0,daily,f1
