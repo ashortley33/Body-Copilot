@@ -9,7 +9,7 @@ from matplotlib.patches import FancyBboxPatch
 
 plt.rcParams.update({"font.family": ["Helvetica", "DejaVu Sans"], "font.size": 11})
 BLUE, BLUE_L, ORG, ORG_L, INK, MID, FAINT, GRY, GRN = (
-    "#1f4e79", "#e8eff7", "#d2691e", "#fbeadb", "#111827", "#6b7280", "#9ca3af", "#e5e7eb", "#15803d")
+    "#175A86", "#E3EDF4", "#D9822B", "#FBEBDA", "#112C3D", "#455D6A", "#8A9AA3", "#DDE7EB", "#006D62")
 
 W_IN, H_IN = 14, 4.2
 fig = plt.figure(figsize=(W_IN, H_IN))
@@ -27,7 +27,7 @@ xs = [1 + i * (CW + GAP) for i in range(4)]
 steps = [("1", "HISTORY", "Last 4 weeks"), ("2", "MODEL 1", "Workout tomorrow?"),
          ("3", "MODEL 2", "Which hours?"), ("4", "OUTPUT", "Reminder")]
 for x, (n, kicker, title) in zip(xs, steps):
-    box(x, Y0, CW, CH, "white", ec="#d1d5db", lw=.8)
+    box(x, Y0, CW, CH, "white", ec="#C9D5DB", lw=.8)
     ax.text(x + 2.2, Y0 + CH - 3.2, f"{n}  ·  {kicker}", fontsize=9, color=FAINT, weight="bold", va="center")
     ax.text(x + 2.2, Y0 + CH - 6.6, title, fontsize=14, color=INK, weight="bold", va="center")
 for x in xs[:3]:
@@ -43,9 +43,9 @@ for i, s in enumerate("FSSMTWT"):
     ax.text(gx + i * cs + 1.5, gy + 4.6, s, ha="center", fontsize=9, color=FAINT)
 for n in range(28):
     k = (d0 + dt.timedelta(n)).strftime("%m-%d")
-    fc, ec = (BLUE, BLUE) if k in W else (("white", "#cbd5e1") if k in R else (GRY, GRY))
+    fc, ec = (BLUE, BLUE) if k in W else (("white", "#B9C8D0") if k in R else (GRY, GRY))
     box(gx + (n % 7) * cs, gy - (n // 7) * cs, 3.0, 3.0, fc, ec=ec, lw=.8, r=.5, z=2)
-for i, (fc, ec, s) in enumerate([(BLUE, BLUE, "workout"), ("white", "#cbd5e1", "rest"), (GRY, GRY, "unknown")]):
+for i, (fc, ec, s) in enumerate([(BLUE, BLUE, "workout"), ("white", "#B9C8D0", "rest"), (GRY, GRY, "unknown")]):
     lx = x + 3.4 + [0, 9.6, 16.8][i]
     box(lx, Y0 + 5.6, 2, 2, fc, ec=ec, lw=.8, r=.4, z=2)
     ax.text(lx + 2.8, Y0 + 6.6, s, fontsize=9.5, color=MID, va="center")
@@ -70,8 +70,8 @@ hrs = [.4, .2, .2, .2, .2, .3, .5, .6, .7, .7, .7, .7, .9, 5.4, 34.1, 48.1, 8.5,
 px, py, pw, ph = x + 2.8, Y0 + 8, 1.03, 18
 box(px + 14 * pw - .15, py - .6, 3 * pw + .3, ph + 3.4, ORG_L, r=.6, z=1.5)
 for i, v in enumerate(hrs):
-    box(px + i * pw + .12, py, pw - .24, max(v / 48.1 * ph, .25), ORG if i in (14, 15, 16) else "#cbd5e1", r=.2, z=2)
-ax.plot([px, px + 24 * pw], [py - .1, py - .1], color="#d1d5db", lw=.8, zorder=1.8)
+    box(px + i * pw + .12, py, pw - .24, max(v / 48.1 * ph, .25), ORG if i in (14, 15, 16) else "#B9C8D0", r=.2, z=2)
+ax.plot([px, px + 24 * pw], [py - .1, py - .1], color="#C9D5DB", lw=.8, zorder=1.8)
 for i, s in [(0, "0"), (6, "6"), (12, "12"), (18, "18"), (23, "23h")]:
     ax.text(px + i * pw + pw / 2, py - 2.4, s, fontsize=9, ha="center", color=FAINT)
 ax.text(px + 15.5 * pw, py + ph + 1.1, "48%", fontsize=9.5, ha="center", color=ORG, weight="bold")
@@ -81,11 +81,11 @@ ax.text(x + CW / 2, Y0 + 2.4, "scores all 24 hours", ha="center", fontsize=9.5, 
 
 # 4. reminder notification
 x = xs[3]; cx = x + CW / 2
-box(x + 2.6, Y0 + 15, CW - 5.2, 14.5, "#f9fafb", ec="#e5e7eb", lw=.8, r=1.4, z=2)
+box(x + 2.6, Y0 + 15, CW - 5.2, 14.5, "#F4F7F8", ec="#DDE7EB", lw=.8, r=1.4, z=2)
 ax.text(x + 4.4, Y0 + 26.6, "BODY COPILOT  ·  Thu night", fontsize=8, color=FAINT, weight="bold", va="center", zorder=3)
 ax.text(x + 4.4, Y0 + 22.2, "Fri 2–5 PM", fontsize=19, color=INK, weight="bold", va="center", zorder=3)
 ax.text(x + 4.4, Y0 + 18, "Best time  3 PM", fontsize=11, color=ORG, va="center", zorder=3)
-ax.plot([x + 2.6, x + CW - 2.6], [Y0 + 11.6, Y0 + 11.6], color="#e5e7eb", lw=.8)
+ax.plot([x + 2.6, x + CW - 2.6], [Y0 + 11.6, Y0 + 11.6], color="#DDE7EB", lw=.8)
 ax.text(cx, Y0 + 8.2, "Actual workouts", ha="center", fontsize=9.5, color=FAINT)
 ax.text(cx, Y0 + 3.6, "✓  3 PM and 4 PM", ha="center", fontsize=12, color=GRN, weight="bold")
 
