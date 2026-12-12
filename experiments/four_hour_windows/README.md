@@ -23,7 +23,7 @@ The conditional score does not measure whether someone will work out. An optiona
 
 ## Relationship to the team starter
 
-The existing [`Body_Copilot_GitHub_Starter`](../../Body_Copilot_GitHub_Starter/README.md) predicts recorded **activity starts**, uses different features, and reports different evaluation measures. This experiment uses **hourly activity presence** from the original LifeSnaps CSVs. An activity spanning several bins can make several bins positive. These scores are not directly comparable to the starter's average precision or weekly top-three precision. The starter's code, notebook, and saved models are unchanged.
+The existing `Body_Copilot_GitHub_Starter` (removed from `main` in PR #3) predicts recorded **activity starts**, uses different features, and reports different evaluation measures. This experiment uses **hourly activity presence** from the original LifeSnaps CSVs. An activity spanning several bins can make several bins positive. These scores are not directly comparable to the starter's average precision or weekly top-three precision. The starter's code, notebook, and saved models are unchanged.
 
 PMData has been audited separately but is not used or trained by this experiment. This repository addition does not claim that any start-time model has achieved the scores above.
 
