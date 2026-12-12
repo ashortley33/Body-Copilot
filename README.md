@@ -1,31 +1,39 @@
 <div align="center">
 
+<br>
+
 # Body Copilot
 
-**Forecasting tomorrow's workout window from wearable workout history**
+### Forecasting tomorrow's workout window from wearable workout history
 
-Aidan Shortley · Jai Gupta · Dongchan Kim<br>
-University of Illinois Urbana-Champaign · SE 498 (Fall 2026)
-
-[![Paper](https://img.shields.io/badge/📄_Paper-coming_soon-lightgrey)](paper/README.md)
-[![Results](https://img.shields.io/badge/📊_Results-test_set-1f4e79)](#results-test-set-4025-days)
-[![Quickstart](https://img.shields.io/badge/🚀_Quickstart-run-2e7d32)](#quickstart)
 <br>
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-HistGradientBoosting-F7931E?logo=scikitlearn&logoColor=white)
-![Data](https://img.shields.io/badge/Data-OpenMHC--XS-555)
 
-<table>
-<tr>
-<td align="center"><h2>76.4%</h2>daily F1</td>
-<td align="center"><h2>77.4%</h2>3-hour window hit</td>
-<td align="center"><h2>5.9×</h2>fewer rest-day reminders<br><sub>vs. always remind</sub></td>
-</tr>
-</table>
+**Aidan Shortley** &nbsp;·&nbsp; **Jai Gupta** &nbsp;·&nbsp; **Dongchan Kim**
+
+University of Illinois Urbana-Champaign &nbsp;|&nbsp; SE 498, Fall 2026
+
+<br>
+
+[![Paper](https://img.shields.io/badge/Paper-coming_soon-6e7781?style=for-the-badge&logo=readthedocs&logoColor=white)](paper/README.md)
+&nbsp;
+[![Results](https://img.shields.io/badge/Results-test_set-1f4e79?style=for-the-badge)](#results-test-set-4025-days)
+&nbsp;
+[![Quickstart](https://img.shields.io/badge/Quickstart-run-2e7d32?style=for-the-badge&logo=python&logoColor=white)](#quickstart)
+
+<br>
+<br>
+
+<img src="docs/stats.png" alt="Daily F1 76.4% · 3-hour window hit 77.4% · Rest-day reminders 380 vs 2,234" width="860">
+
+<br>
+
+<sub>Python 3.12 &nbsp;·&nbsp; scikit-learn HistGradientBoosting &nbsp;·&nbsp; OpenMHC-XS</sub>
+
+<br>
 
 </div>
 
----
+<br>
 
 ## Overview
 
@@ -38,7 +46,9 @@ The system needs no stated preferences and no extra sensors. Every feature for d
 
 ![Body Copilot pipeline](docs/pipeline.png)
 
-<sub>The night before Friday, Jan 7, 2022: (a) Body Copilot reads the last four weeks of workouts. (b) Model 1 gives 64.6%, above the 47.4% cutoff, so a reminder is sent. (c) Model 2 scores all 24 hours and picks the three-hour window with the largest total. (d) It suggests 2–5 PM, best time 3 PM. The person worked out at 3 and 4 PM.</sub>
+<sub>A real forecast for Friday, Jan 7, 2022. ① Body Copilot reads the last four weeks of workouts. ② Model 1 gives 64.6%, above the 47.4% cutoff, so a reminder is sent. ③ Model 2 scores all 24 hours and picks the three-hour window with the largest total. ④ The reminder suggests 2–5 PM, best time 3 PM, and the person worked out at 3 and 4 PM.</sub>
+
+<br>
 
 ## How it works
 
@@ -50,6 +60,8 @@ The system needs no stated preferences and no extra sensors. Every feature for d
 | **Model 2** | One gradient-boosted classifier (120 trees) scores each of the 24 hours using 97 hour-level features. |
 | **Output** | The hourly scores are summed over every three consecutive hours. The window with the largest total is recommended, together with its highest-scoring hour. |
 
+<br>
+
 ## Data
 
 [OpenMHC-XS](https://arxiv.org/abs/2607.16235) hourly Apple Watch data: **96 participants, 38,496 person-days, 923,904 person-hours**.
@@ -58,20 +70,25 @@ The system needs no stated preferences and no extra sensors. Every feature for d
 - **No leakage.** We changed a target-day label and confirmed that the model's inputs for that day did not change.
 - **Chronological split.** 23,151 training days, 4,113 validation days, and 4,025 test days (Jan 6 to Sep 11, 2022; 24 people).
 
+<br>
+
 ## Results (test set: 4,025 days)
 
 | | Body Copilot | Weekday rule | Always remind |
 |---|---:|---:|---:|
 | **Daily F1** (Model 1) | **76.4%** | 73.1% | 61.6% |
-| Daily accuracy | **79.4%** | – | – |
+| Daily accuracy | **79.4%** | 77.4% | 44.5% |
 | Reminders sent on rest days | **380 / 2,234** | – | 2,234 / 2,234 |
 | Workout days with a correctly timed window | **58.0%** | 53.9% | – |
+| Test days correct overall (rest predicted, or workout inside the window) | **71.9%** | – | – |
 
 On the workout days Model 1 flagged correctly, Model 2's **three-hour window contained the workout 77.4%** of the time. Its **single best hour was correct 60.8%** of the time.
 
 **Ablation.** Adding heart-rate, step and energy features to Model 2 lowered the validation window hit rate from 67.72% to 67.12%. The final model therefore uses workout history alone.
 
 **Limitations.** A workout counts only if the watch logged it, so some inferred rest days may hide unrecorded workouts. People who exercise in short bursts, or whose schedule changes for one-off events, are harder to predict from their history alone.
+
+<br>
 
 ## Repository
 
@@ -83,6 +100,8 @@ On the workout days Model 1 flagged correctly, Model 2's **three-hour window con
 | [`experiments/model_comparison`](experiments/model_comparison/README.md) | Supplementary: Body Copilot compared against 13 alternative models and rules |
 | [`experiments/next_day_workout`](experiments/next_day_workout/README.md), [`experiments/four_hour_windows`](experiments/four_hour_windows/README.md) | Earlier iterations |
 
+<br>
+
 ## Quickstart
 
 ```sh
@@ -93,6 +112,8 @@ python forecast.py ROUTINE.parquet SENSORS.parquet PARTICIPANT_ID 2022-03-26 --b
 ```
 
 Raw data and participant-level tables are not stored in this repository. Put them in a local `data/` folder, which `.gitignore` excludes.
+
+<br>
 
 ## Citation
 
