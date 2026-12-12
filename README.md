@@ -97,7 +97,7 @@ On the workout days Model 1 flagged correctly, Model 2's **three-hour window con
 | [`experiments/final_next_day_workout`](experiments/final_next_day_workout/README.md) | **Final model:** training, forecasting and evaluation |
 | [`notebooks/preprocessing.ipynb`](notebooks/preprocessing.ipynb) | OpenMHC-XS preprocessing |
 | [`paper`](paper/README.md) | Final paper (coming soon) |
-| [`experiments/model_comparison`](experiments/model_comparison/README.md) | Supplementary: Body Copilot compared against 13 alternative models and rules |
+| [`experiments/model_comparison`](experiments/model_comparison/README.md) | Model comparison (paper Table 1): why gradient boosting |
 | [`experiments/next_day_workout`](experiments/next_day_workout/README.md), [`experiments/four_hour_windows`](experiments/four_hour_windows/README.md) | Earlier iterations |
 
 <br>
