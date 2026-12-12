@@ -22,11 +22,11 @@ Why gradient boosting? Before the test period, we compared Body Copilot with oth
 
 ## Reproduce
 
-Put the two OpenMHC-XS parquet files in `../../data/`, then run:
+Put the two OpenMHC-XS files produced by `notebooks/preprocessing.ipynb` in `../../data/` as `routine_hourly_development.parquet` and `openmhc_hourly_sensor_values_development.parquet`, then run:
 
 ```sh
 pip install -r requirements.txt
-python develop.py ROUTINE.parquet SENSORS.parquet   # tuning + 5 rolling CV folds, writes frozen.json
-python posthoc.py ROUTINE.parquet SENSORS.parquet
+python develop.py ../../data/routine_hourly_development.parquet ../../data/openmhc_hourly_sensor_values_development.parquet   # tuning + 5 rolling CV folds, writes frozen.json
+python posthoc.py ../../data/routine_hourly_development.parquet ../../data/openmhc_hourly_sensor_values_development.parquet
 python neurips_data.py                               # Table 1 numbers -> results/neurips/cv_scores.csv, cost.csv
 ```
