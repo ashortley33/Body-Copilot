@@ -1,8 +1,29 @@
+<div align="center">
+
 # Body Copilot
 
-**Forecasting tomorrow's workout window from wearable workout history.**
+**Forecasting tomorrow's workout window from wearable workout history**
 
-Aidan Shortley · Jai Gupta · Dongchan Kim — University of Illinois Urbana-Champaign, SE 498 (Fall 2026)
+Aidan Shortley · Jai Gupta · Dongchan Kim<br>
+University of Illinois Urbana-Champaign · SE 498 (Fall 2026)
+
+[![Paper](https://img.shields.io/badge/📄_Paper-coming_soon-lightgrey)](paper/README.md)
+[![Results](https://img.shields.io/badge/📊_Results-test_set-1f4e79)](#results-test-set-4025-days)
+[![Quickstart](https://img.shields.io/badge/🚀_Quickstart-run-2e7d32)](#quickstart)
+<br>
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-HistGradientBoosting-F7931E?logo=scikitlearn&logoColor=white)
+![Data](https://img.shields.io/badge/Data-OpenMHC--XS-555)
+
+<table>
+<tr>
+<td align="center"><h2>76.4%</h2>daily F1</td>
+<td align="center"><h2>77.4%</h2>3-hour window hit</td>
+<td align="center"><h2>5.9×</h2>fewer rest-day reminders<br><sub>vs. always remind</sub></td>
+</tr>
+</table>
+
+</div>
 
 ---
 
@@ -57,7 +78,8 @@ On the workout days Model 1 flagged correctly, Model 2's **three-hour window con
 | Folder | Contents |
 |---|---|
 | [`experiments/final_next_day_workout`](experiments/final_next_day_workout/README.md) | **Final model:** training, forecasting and evaluation |
-| [`Copy_of_OpenMHC_DataSet_Preprocessing.ipynb`](Copy_of_OpenMHC_DataSet_Preprocessing.ipynb) | OpenMHC-XS preprocessing |
+| [`notebooks/preprocessing.ipynb`](notebooks/preprocessing.ipynb) | OpenMHC-XS preprocessing |
+| [`paper`](paper/README.md) | Final paper (coming soon) |
 | [`experiments/model_comparison`](experiments/model_comparison/README.md) | Supplementary: Body Copilot compared against 13 alternative models and rules |
 | [`experiments/next_day_workout`](experiments/next_day_workout/README.md), [`experiments/four_hour_windows`](experiments/four_hour_windows/README.md) | Earlier iterations |
 
@@ -71,3 +93,15 @@ python forecast.py ROUTINE.parquet SENSORS.parquet PARTICIPANT_ID 2022-03-26 --b
 ```
 
 Raw data and participant-level tables are not stored in this repository. Put them in a local `data/` folder, which `.gitignore` excludes.
+
+## Citation
+
+```bibtex
+@inproceedings{shortley2026bodycopilot,
+  title     = {Body Copilot: Forecasting Tomorrow's Workout Window from Wearable Workout History},
+  author    = {Shortley, Aidan and Gupta, Jai and Kim, Dongchan},
+  booktitle = {SE 498 '26},
+  address   = {Urbana, IL, USA},
+  year      = {2026}
+}
+```
