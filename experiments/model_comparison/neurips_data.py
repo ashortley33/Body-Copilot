@@ -23,8 +23,8 @@ from develop import MIN_DAYS, MIN_WORKOUTS, RELEASE, Study, evaluate, hourly_sco
 from models import RELEASE_DAILY, RELEASE_HOURLY, SEQUENCE, hgb, seq_predict, size
 
 ROOT = HERE.parents[1]
-ROUTINE = ROOT / "data/routine_hourly_development (5).parquet"
-SENSORS = ROOT / "data/openmhc_hourly_sensor_values_development (2).parquet"
+ROUTINE = ROOT / "data/routine_hourly_development.parquet"
+SENSORS = ROOT / "data/openmhc_hourly_sensor_values_development.parquet"
 CACHE, RES = ROOT / "data/model_comparison_cache", HERE / "results"
 OUT = RES / "neurips"
 OURS = "HGB (ours)"
