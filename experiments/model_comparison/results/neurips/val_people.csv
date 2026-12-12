@@ -1,0 +1,451 @@
+stage,model,metric,value
+daily,HGB (ours),f1,0.9585798816568047
+daily,HGB (ours),f1,0.0
+daily,HGB (ours),f1,0.21428571428571427
+daily,HGB (ours),f1,0.8736842105263158
+daily,HGB (ours),f1,0.46808510638297873
+daily,HGB (ours),f1,0.8122866894197952
+daily,HGB (ours),f1,0.5391304347826087
+daily,HGB (ours),f1,0.8231292517006803
+daily,HGB (ours),f1,0.3559322033898305
+daily,HGB (ours),f1,0.6210045662100456
+daily,HGB (ours),f1,0.8184281842818428
+daily,HGB (ours),f1,0.18181818181818182
+daily,HGB (ours),f1,0.8319088319088319
+daily,HGB (ours),f1,0.3188405797101449
+daily,HGB (ours),f1,0.8031914893617021
+daily,HGB (ours),f1,0.16
+daily,HGB (ours),f1,0.4318181818181818
+daily,HGB (ours),f1,0.2909090909090909
+daily,HGB (ours),f1,0.8095238095238095
+daily,HGB (ours),f1,0.3333333333333333
+daily,HGB (ours),f1,0.5230769230769231
+daily,HGB (ours),f1,0.19047619047619047
+daily,HGB (ours),f1,0.0
+daily,HGB (ours),f1,0.41818181818181815
+daily,HGB (ours),f1,0.624
+daily,Logistic regression,f1,0.9560117302052786
+daily,Logistic regression,f1,0.0
+daily,Logistic regression,f1,0.2318840579710145
+daily,Logistic regression,f1,0.8854166666666666
+daily,Logistic regression,f1,0.5660377358490566
+daily,Logistic regression,f1,0.8333333333333334
+daily,Logistic regression,f1,0.5309734513274337
+daily,Logistic regression,f1,0.8163265306122449
+daily,Logistic regression,f1,0.3247863247863248
+daily,Logistic regression,f1,0.6775510204081633
+daily,Logistic regression,f1,0.8126649076517151
+daily,Logistic regression,f1,0.1875
+daily,Logistic regression,f1,0.8403361344537815
+daily,Logistic regression,f1,0.34210526315789475
+daily,Logistic regression,f1,0.8167539267015707
+daily,Logistic regression,f1,0.3392857142857143
+daily,Logistic regression,f1,0.5087719298245614
+daily,Logistic regression,f1,0.16
+daily,Logistic regression,f1,0.8260869565217391
+daily,Logistic regression,f1,0.2857142857142857
+daily,Logistic regression,f1,0.47058823529411764
+daily,Logistic regression,f1,0.2962962962962963
+daily,Logistic regression,f1,0.0
+daily,Logistic regression,f1,0.46808510638297873
+daily,Logistic regression,f1,0.592
+daily,Random forest,f1,0.9585798816568047
+daily,Random forest,f1,0.0
+daily,Random forest,f1,0.2
+daily,Random forest,f1,0.8854166666666666
+daily,Random forest,f1,0.47619047619047616
+daily,Random forest,f1,0.822742474916388
+daily,Random forest,f1,0.576
+daily,Random forest,f1,0.8250825082508251
+daily,Random forest,f1,0.36220472440944884
+daily,Random forest,f1,0.6271186440677966
+daily,Random forest,f1,0.8105263157894737
+daily,Random forest,f1,0.23529411764705882
+daily,Random forest,f1,0.8356545961002786
+daily,Random forest,f1,0.2972972972972973
+daily,Random forest,f1,0.8125
+daily,Random forest,f1,0.27586206896551724
+daily,Random forest,f1,0.47619047619047616
+daily,Random forest,f1,0.32142857142857145
+daily,Random forest,f1,0.851063829787234
+daily,Random forest,f1,0.3
+daily,Random forest,f1,0.5294117647058824
+daily,Random forest,f1,0.3333333333333333
+daily,Random forest,f1,0.0
+daily,Random forest,f1,0.42201834862385323
+daily,Random forest,f1,0.6461538461538462
+daily,SVM (RBF),f1,0.9611940298507463
+daily,SVM (RBF),f1,0.0
+daily,SVM (RBF),f1,0.2
+daily,SVM (RBF),f1,0.8818897637795275
+daily,SVM (RBF),f1,0.5346534653465347
+daily,SVM (RBF),f1,0.8413793103448276
+daily,SVM (RBF),f1,0.5882352941176471
+daily,SVM (RBF),f1,0.8187919463087249
+daily,SVM (RBF),f1,0.35772357723577236
+daily,SVM (RBF),f1,0.6488888888888888
+daily,SVM (RBF),f1,0.816
+daily,SVM (RBF),f1,0.1875
+daily,SVM (RBF),f1,0.8319088319088319
+daily,SVM (RBF),f1,0.34285714285714286
+daily,SVM (RBF),f1,0.8138297872340425
+daily,SVM (RBF),f1,0.2558139534883721
+daily,SVM (RBF),f1,0.45098039215686275
+daily,SVM (RBF),f1,0.21818181818181817
+daily,SVM (RBF),f1,0.8181818181818182
+daily,SVM (RBF),f1,0.38095238095238093
+daily,SVM (RBF),f1,0.45614035087719296
+daily,SVM (RBF),f1,0.32
+daily,SVM (RBF),f1,0.0
+daily,SVM (RBF),f1,0.4107142857142857
+daily,SVM (RBF),f1,0.5736434108527132
+daily,MLP,f1,0.9560117302052786
+daily,MLP,f1,0.0
+daily,MLP,f1,0.14545454545454545
+daily,MLP,f1,0.8795811518324608
+daily,MLP,f1,0.5555555555555556
+daily,MLP,f1,0.825938566552901
+daily,MLP,f1,0.532258064516129
+daily,MLP,f1,0.8160535117056856
+daily,MLP,f1,0.38461538461538464
+daily,MLP,f1,0.6551724137931034
+daily,MLP,f1,0.8225806451612904
+daily,MLP,f1,0.07142857142857142
+daily,MLP,f1,0.8376068376068376
+daily,MLP,f1,0.39473684210526316
+daily,MLP,f1,0.8148148148148148
+daily,MLP,f1,0.3469387755102041
+daily,MLP,f1,0.4948453608247423
+daily,MLP,f1,0.19230769230769232
+daily,MLP,f1,0.8
+daily,MLP,f1,0.375
+daily,MLP,f1,0.5294117647058824
+daily,MLP,f1,0.23076923076923078
+daily,MLP,f1,0.0
+daily,MLP,f1,0.4166666666666667
+daily,MLP,f1,0.5970149253731343
+daily,Transformer,f1,0.9621513944223107
+daily,Transformer,f1,0.0
+daily,Transformer,f1,0.2277227722772277
+daily,Transformer,f1,0.8795811518324608
+daily,Transformer,f1,0.52
+daily,Transformer,f1,0.8093023255813953
+daily,Transformer,f1,0.602803738317757
+daily,Transformer,f1,0.8200654307524535
+daily,Transformer,f1,0.3838383838383838
+daily,Transformer,f1,0.7060478199718706
+daily,Transformer,f1,0.8126094570928196
+daily,Transformer,f1,0.1923076923076923
+daily,Transformer,f1,0.841225626740947
+daily,Transformer,f1,0.4758620689655172
+daily,Transformer,f1,0.8073878627968337
+daily,Transformer,f1,0.35220125786163525
+daily,Transformer,f1,0.36514522821576756
+daily,Transformer,f1,0.20809248554913296
+daily,Transformer,f1,0.8235294117647058
+daily,Transformer,f1,0.6027397260273972
+daily,Transformer,f1,0.5023696682464456
+daily,Transformer,f1,0.34567901234567905
+daily,Transformer,f1,0.0
+daily,Transformer,f1,0.49282296650717705
+daily,Transformer,f1,0.6820276497695853
+daily,Weekday rule,f1,0.9373134328358209
+daily,Weekday rule,f1,0.0
+daily,Weekday rule,f1,0.2033898305084746
+daily,Weekday rule,f1,0.8235294117647058
+daily,Weekday rule,f1,0.4731182795698925
+daily,Weekday rule,f1,0.7598566308243727
+daily,Weekday rule,f1,0.5619834710743802
+daily,Weekday rule,f1,0.7984790874524715
+daily,Weekday rule,f1,0.375
+daily,Weekday rule,f1,0.4873096446700508
+daily,Weekday rule,f1,0.7592067988668555
+daily,Weekday rule,f1,0.13636363636363635
+daily,Weekday rule,f1,0.8059701492537313
+daily,Weekday rule,f1,0.34210526315789475
+daily,Weekday rule,f1,0.7433628318584071
+daily,Weekday rule,f1,0.08571428571428572
+daily,Weekday rule,f1,0.225
+daily,Weekday rule,f1,0.3157894736842105
+daily,Weekday rule,f1,0.8947368421052632
+daily,Weekday rule,f1,0.43478260869565216
+daily,Weekday rule,f1,0.34615384615384615
+daily,Weekday rule,f1,0.18181818181818182
+daily,Weekday rule,f1,0.0
+daily,Weekday rule,f1,0.39622641509433965
+daily,Weekday rule,f1,0.6259541984732825
+daily,Always recommend,f1,0.9560117302052786
+daily,Always recommend,f1,0.09195402298850575
+daily,Always recommend,f1,0.3269961977186312
+daily,Always recommend,f1,0.8854166666666666
+daily,Always recommend,f1,0.5513513513513514
+daily,Always recommend,f1,0.825
+daily,Always recommend,f1,0.6161616161616161
+daily,Always recommend,f1,0.8208469055374593
+daily,Always recommend,f1,0.5887850467289719
+daily,Always recommend,f1,0.6936026936026936
+daily,Always recommend,f1,0.8165374677002584
+daily,Always recommend,f1,0.21940928270042195
+daily,Always recommend,f1,0.8388888888888889
+daily,Always recommend,f1,0.4104803493449782
+daily,Always recommend,f1,0.8155844155844156
+daily,Always recommend,f1,0.45021645021645024
+daily,Always recommend,f1,0.42063492063492064
+daily,Always recommend,f1,0.4134078212290503
+daily,Always recommend,f1,0.851063829787234
+daily,Always recommend,f1,0.5789473684210527
+daily,Always recommend,f1,0.5742574257425742
+daily,Always recommend,f1,0.46153846153846156
+daily,Always recommend,f1,0.0707070707070707
+daily,Always recommend,f1,0.46464646464646464
+daily,Always recommend,f1,0.6255924170616114
+daily,Random,f1,0.9495548961424333
+daily,Random,f1,0.09302325581395349
+daily,Random,f1,0.3058823529411765
+daily,Random,f1,0.8818897637795275
+daily,Random,f1,0.5333333333333333
+daily,Random,f1,0.8213166144200627
+daily,Random,f1,0.59375
+daily,Random,f1,0.819672131147541
+daily,Random,f1,0.5849056603773585
+daily,Random,f1,0.689419795221843
+daily,Random,f1,0.8093994778067886
+daily,Random,f1,0.22707423580786026
+daily,Random,f1,0.8435754189944135
+daily,Random,f1,0.4177777777777778
+daily,Random,f1,0.806282722513089
+daily,Random,f1,0.4533333333333333
+daily,Random,f1,0.42570281124497994
+daily,Random,f1,0.4114285714285714
+daily,Random,f1,0.8260869565217391
+daily,Random,f1,0.5945945945945946
+daily,Random,f1,0.5742574257425742
+daily,Random,f1,0.4473684210526316
+daily,Random,f1,0.06217616580310881
+daily,Random,f1,0.4594594594594595
+daily,Random,f1,0.625
+timing,HGB (ours),conditional_window,0.6851851851851852
+timing,HGB (ours),conditional_window,
+timing,HGB (ours),conditional_window,0.6666666666666666
+timing,HGB (ours),conditional_window,0.7590361445783133
+timing,HGB (ours),conditional_window,0.45454545454545453
+timing,HGB (ours),conditional_window,0.7983193277310925
+timing,HGB (ours),conditional_window,0.7419354838709677
+timing,HGB (ours),conditional_window,0.859504132231405
+timing,HGB (ours),conditional_window,0.6190476190476191
+timing,HGB (ours),conditional_window,0.5735294117647058
+timing,HGB (ours),conditional_window,0.7218543046357616
+timing,HGB (ours),conditional_window,
+timing,HGB (ours),conditional_window,0.8082191780821918
+timing,HGB (ours),conditional_window,0.9090909090909091
+timing,HGB (ours),conditional_window,0.6291390728476821
+timing,HGB (ours),conditional_window,0.3333333333333333
+timing,HGB (ours),conditional_window,1.0
+timing,HGB (ours),conditional_window,0.5
+timing,HGB (ours),conditional_window,0.7647058823529411
+timing,HGB (ours),conditional_window,
+timing,HGB (ours),conditional_window,0.6470588235294118
+timing,HGB (ours),conditional_window,
+timing,HGB (ours),conditional_window,
+timing,HGB (ours),conditional_window,0.391304347826087
+timing,HGB (ours),conditional_window,0.9743589743589743
+timing,Logistic regression,conditional_window,0.654320987654321
+timing,Logistic regression,conditional_window,
+timing,Logistic regression,conditional_window,0.6666666666666666
+timing,Logistic regression,conditional_window,0.7650602409638554
+timing,Logistic regression,conditional_window,0.4090909090909091
+timing,Logistic regression,conditional_window,0.7226890756302521
+timing,Logistic regression,conditional_window,0.7419354838709677
+timing,Logistic regression,conditional_window,0.859504132231405
+timing,Logistic regression,conditional_window,0.42857142857142855
+timing,Logistic regression,conditional_window,0.6029411764705882
+timing,Logistic regression,conditional_window,0.7284768211920529
+timing,Logistic regression,conditional_window,
+timing,Logistic regression,conditional_window,0.815068493150685
+timing,Logistic regression,conditional_window,0.9090909090909091
+timing,Logistic regression,conditional_window,0.6622516556291391
+timing,Logistic regression,conditional_window,0.16666666666666666
+timing,Logistic regression,conditional_window,1.0
+timing,Logistic regression,conditional_window,0.625
+timing,Logistic regression,conditional_window,0.7647058823529411
+timing,Logistic regression,conditional_window,
+timing,Logistic regression,conditional_window,0.6470588235294118
+timing,Logistic regression,conditional_window,
+timing,Logistic regression,conditional_window,
+timing,Logistic regression,conditional_window,0.391304347826087
+timing,Logistic regression,conditional_window,0.9743589743589743
+timing,Random forest,conditional_window,0.6728395061728395
+timing,Random forest,conditional_window,
+timing,Random forest,conditional_window,0.6666666666666666
+timing,Random forest,conditional_window,0.7710843373493976
+timing,Random forest,conditional_window,0.45454545454545453
+timing,Random forest,conditional_window,0.7899159663865546
+timing,Random forest,conditional_window,0.7419354838709677
+timing,Random forest,conditional_window,0.8760330578512396
+timing,Random forest,conditional_window,0.5238095238095238
+timing,Random forest,conditional_window,0.5588235294117647
+timing,Random forest,conditional_window,0.7086092715231788
+timing,Random forest,conditional_window,
+timing,Random forest,conditional_window,0.815068493150685
+timing,Random forest,conditional_window,0.9090909090909091
+timing,Random forest,conditional_window,0.6357615894039735
+timing,Random forest,conditional_window,0.3333333333333333
+timing,Random forest,conditional_window,1.0
+timing,Random forest,conditional_window,0.625
+timing,Random forest,conditional_window,0.7647058823529411
+timing,Random forest,conditional_window,
+timing,Random forest,conditional_window,0.5882352941176471
+timing,Random forest,conditional_window,
+timing,Random forest,conditional_window,
+timing,Random forest,conditional_window,0.4782608695652174
+timing,Random forest,conditional_window,0.9743589743589743
+timing,1D-CNN,conditional_window,0.6111111111111112
+timing,1D-CNN,conditional_window,
+timing,1D-CNN,conditional_window,0.375
+timing,1D-CNN,conditional_window,0.5622489959839357
+timing,1D-CNN,conditional_window,0.08823529411764705
+timing,1D-CNN,conditional_window,0.1322314049586777
+timing,1D-CNN,conditional_window,0.009999999999999998
+timing,1D-CNN,conditional_window,0.7138888888888889
+timing,1D-CNN,conditional_window,0.4805194805194805
+timing,1D-CNN,conditional_window,0.5906976744186047
+timing,1D-CNN,conditional_window,0.45232815964523276
+timing,1D-CNN,conditional_window,
+timing,1D-CNN,conditional_window,0.8117913832199546
+timing,1D-CNN,conditional_window,0.7647058823529411
+timing,1D-CNN,conditional_window,0.3098901098901099
+timing,1D-CNN,conditional_window,0.21428571428571427
+timing,1D-CNN,conditional_window,0.0
+timing,1D-CNN,conditional_window,0.3225806451612903
+timing,1D-CNN,conditional_window,0.8679245283018868
+timing,1D-CNN,conditional_window,
+timing,1D-CNN,conditional_window,0.39999999999999997
+timing,1D-CNN,conditional_window,
+timing,1D-CNN,conditional_window,
+timing,1D-CNN,conditional_window,0.3466666666666666
+timing,1D-CNN,conditional_window,0.8640000000000001
+timing,GRU,conditional_window,0.565843621399177
+timing,GRU,conditional_window,
+timing,GRU,conditional_window,0.5599999999999999
+timing,GRU,conditional_window,0.5708582834331337
+timing,GRU,conditional_window,0.09589041095890412
+timing,GRU,conditional_window,0.14794520547945206
+timing,GRU,conditional_window,0.11428571428571428
+timing,GRU,conditional_window,0.8296703296703297
+timing,GRU,conditional_window,0.3875
+timing,GRU,conditional_window,0.5248868778280542
+timing,GRU,conditional_window,0.4934210526315789
+timing,GRU,conditional_window,
+timing,GRU,conditional_window,0.7963800904977375
+timing,GRU,conditional_window,0.8974358974358974
+timing,GRU,conditional_window,0.32969432314410485
+timing,GRU,conditional_window,0.23333333333333334
+timing,GRU,conditional_window,0.0
+timing,GRU,conditional_window,0.4193548387096774
+timing,GRU,conditional_window,0.8867924528301886
+timing,GRU,conditional_window,
+timing,GRU,conditional_window,0.5818181818181818
+timing,GRU,conditional_window,
+timing,GRU,conditional_window,
+timing,GRU,conditional_window,0.3670886075949367
+timing,GRU,conditional_window,0.765625
+timing,Transformer,conditional_window,0.625514403292181
+timing,Transformer,conditional_window,
+timing,Transformer,conditional_window,0.6250000000000001
+timing,Transformer,conditional_window,0.6680244399185337
+timing,Transformer,conditional_window,0.2909090909090909
+timing,Transformer,conditional_window,0.29914529914529914
+timing,Transformer,conditional_window,0.3902439024390244
+timing,Transformer,conditional_window,0.8192090395480226
+timing,Transformer,conditional_window,0.5714285714285714
+timing,Transformer,conditional_window,0.5233160621761658
+timing,Transformer,conditional_window,0.5630630630630631
+timing,Transformer,conditional_window,
+timing,Transformer,conditional_window,0.8165137614678899
+timing,Transformer,conditional_window,0.826086956521739
+timing,Transformer,conditional_window,0.5022321428571428
+timing,Transformer,conditional_window,0.13333333333333333
+timing,Transformer,conditional_window,0.02631578947368421
+timing,Transformer,conditional_window,0.5833333333333334
+timing,Transformer,conditional_window,0.8039215686274509
+timing,Transformer,conditional_window,
+timing,Transformer,conditional_window,0.5476190476190477
+timing,Transformer,conditional_window,
+timing,Transformer,conditional_window,
+timing,Transformer,conditional_window,0.3898305084745763
+timing,Transformer,conditional_window,0.8918918918918919
+timing,Weekday rule,conditional_window,0.5802469135802469
+timing,Weekday rule,conditional_window,
+timing,Weekday rule,conditional_window,0.5
+timing,Weekday rule,conditional_window,0.7228915662650602
+timing,Weekday rule,conditional_window,0.45454545454545453
+timing,Weekday rule,conditional_window,0.680672268907563
+timing,Weekday rule,conditional_window,0.6451612903225806
+timing,Weekday rule,conditional_window,0.8347107438016529
+timing,Weekday rule,conditional_window,0.6190476190476191
+timing,Weekday rule,conditional_window,0.5147058823529411
+timing,Weekday rule,conditional_window,0.5894039735099338
+timing,Weekday rule,conditional_window,
+timing,Weekday rule,conditional_window,0.7808219178082192
+timing,Weekday rule,conditional_window,0.8181818181818182
+timing,Weekday rule,conditional_window,0.6357615894039735
+timing,Weekday rule,conditional_window,0.3333333333333333
+timing,Weekday rule,conditional_window,0.8947368421052632
+timing,Weekday rule,conditional_window,0.375
+timing,Weekday rule,conditional_window,0.7647058823529411
+timing,Weekday rule,conditional_window,
+timing,Weekday rule,conditional_window,0.4117647058823529
+timing,Weekday rule,conditional_window,
+timing,Weekday rule,conditional_window,
+timing,Weekday rule,conditional_window,0.43478260869565216
+timing,Weekday rule,conditional_window,0.9487179487179487
+timing,Busiest-past-hours rule,conditional_window,0.6604938271604939
+timing,Busiest-past-hours rule,conditional_window,
+timing,Busiest-past-hours rule,conditional_window,0.5833333333333334
+timing,Busiest-past-hours rule,conditional_window,0.711764705882353
+timing,Busiest-past-hours rule,conditional_window,0.5
+timing,Busiest-past-hours rule,conditional_window,0.7734375
+timing,Busiest-past-hours rule,conditional_window,0.7560975609756098
+timing,Busiest-past-hours rule,conditional_window,0.7983870967741935
+timing,Busiest-past-hours rule,conditional_window,0.35135135135135137
+timing,Busiest-past-hours rule,conditional_window,0.5180722891566265
+timing,Busiest-past-hours rule,conditional_window,0.5909090909090909
+timing,Busiest-past-hours rule,conditional_window,0.4
+timing,Busiest-past-hours rule,conditional_window,0.8389261744966443
+timing,Busiest-past-hours rule,conditional_window,0.9411764705882353
+timing,Busiest-past-hours rule,conditional_window,0.5512820512820513
+timing,Busiest-past-hours rule,conditional_window,0.5555555555555556
+timing,Busiest-past-hours rule,conditional_window,0.9310344827586207
+timing,Busiest-past-hours rule,conditional_window,0.5384615384615384
+timing,Busiest-past-hours rule,conditional_window,0.7368421052631579
+timing,Busiest-past-hours rule,conditional_window,
+timing,Busiest-past-hours rule,conditional_window,0.7142857142857143
+timing,Busiest-past-hours rule,conditional_window,0.6666666666666666
+timing,Busiest-past-hours rule,conditional_window,
+timing,Busiest-past-hours rule,conditional_window,0.4117647058823529
+timing,Busiest-past-hours rule,conditional_window,0.9791666666666666
+timing,Random,conditional_window,0.3950617283950617
+timing,Random,conditional_window,
+timing,Random,conditional_window,0.3333333333333333
+timing,Random,conditional_window,0.18452380952380953
+timing,Random,conditional_window,0.3793103448275862
+timing,Random,conditional_window,0.2
+timing,Random,conditional_window,0.07894736842105263
+timing,Random,conditional_window,0.20967741935483872
+timing,Random,conditional_window,0.27586206896551724
+timing,Random,conditional_window,0.38461538461538464
+timing,Random,conditional_window,0.2532467532467532
+timing,Random,conditional_window,0.0
+timing,Random,conditional_window,0.30201342281879195
+timing,Random,conditional_window,0.3076923076923077
+timing,Random,conditional_window,0.2077922077922078
+timing,Random,conditional_window,0.15384615384615385
+timing,Random,conditional_window,0.11538461538461539
+timing,Random,conditional_window,0.4
+timing,Random,conditional_window,0.10526315789473684
+timing,Random,conditional_window,
+timing,Random,conditional_window,0.2
+timing,Random,conditional_window,0.16666666666666666
+timing,Random,conditional_window,
+timing,Random,conditional_window,0.20689655172413793
+timing,Random,conditional_window,0.25

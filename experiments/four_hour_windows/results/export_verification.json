@@ -1,0 +1,20 @@
+{
+  "daily_rows.pkl": {
+    "rows": 20732,
+    "columns": 129,
+    "all_values_match_original": true
+  },
+  "hour_habits.pkl": {
+    "rows": 497568,
+    "columns": 12,
+    "all_values_match_original": true
+  },
+  "outcome_labels_match": true,
+  "forecast_days": 4902,
+  "methods_compared_per_day": 4,
+  "all_predictions_match": true,
+  "maximum_direct_score_difference": 0,
+  "maximum_hourly_score_difference": 0,
+  "aggregate_result_rows_verified": 8,
+  "synthetic_edge_case_tests": 4
+}

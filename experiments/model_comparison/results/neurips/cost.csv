@@ -1,0 +1,19 @@
+stage,model,train_seconds,size
+daily,HGB (ours),0.17094206809997559,"100 trees, 1,700 nodes"
+daily,Logistic regression,0.028163194656372,24 weights
+daily,Random forest,0.6168162822723389,"300 trees, 256,688 nodes"
+daily,SVM (RBF),37.9596312046051,"11,040 support vectors"
+daily,MLP,0.5729160308837891,"3,649 weights"
+daily,Transformer,200.13658587137857,"76,953 weights"
+daily,Weekday rule,0.0,rule
+daily,Always recommend,0.0,rule
+daily,Random,0.0,rule
+timing,HGB (ours),8.649628162384033,"120 trees, 3,480 nodes"
+timing,Logistic regression,1.8092739582061768,98 weights
+timing,Random forest,23.65801501274109,"100 trees, 150,292 nodes"
+timing,1D-CNN,195.54110972086588,"64,281 weights"
+timing,GRU,50.0584671497345,"11,001 weights"
+timing,Transformer,200.13658587137857,"76,953 weights"
+timing,Weekday rule,0.0,rule
+timing,Busiest-past-hours rule,0.0,rule
+timing,Random,0.0,rule
