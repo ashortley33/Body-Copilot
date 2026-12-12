@@ -80,23 +80,14 @@ The system needs no stated preferences and no extra sensors. Every feature for d
 
 ## Results (test set: 4,025 days)
 
-<sub>Chronological test period Jan 6 – Sep 11, 2022 · 24 people · model frozen before scoring</sub>
-
-![Body Copilot test results](docs/results.png)
-
-<details>
-<summary>Same numbers as a table</summary>
-
 | | Body Copilot | Weekday rule | Always remind |
 |---|---:|---:|---:|
 | **Daily F1** (Model 1) | **76.4%** | 73.1% | 61.6% |
 | Daily accuracy | **79.4%** | – | – |
 | Reminders sent on rest days | **380 / 2,234** | – | 2,234 / 2,234 |
 | Workout days with a correctly timed window | **58.0%** | 53.9% | – |
-| 3-hour window hit (Model 2, flagged days) | **77.4%** | – | – |
-| Exact-hour hit (Model 2, flagged days) | **60.8%** | – | – |
 
-</details>
+On the workout days Model 1 flagged correctly, Model 2's **three-hour window contained the workout 77.4%** of the time. Its **single best hour was correct 60.8%** of the time.
 
 **Ablation.** Adding heart-rate, step and energy features to Model 2 lowered the validation window hit rate from 67.72% to 67.12%. The final model therefore uses workout history alone.
 
