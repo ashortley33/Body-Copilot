@@ -66,6 +66,10 @@ The system needs no stated preferences and no extra sensors. Every feature for d
 
 [OpenMHC-XS](https://arxiv.org/abs/2607.16235) hourly Apple Watch data: **96 participants, 38,496 person-days, 923,904 person-hours**.
 
+- **Labels.** The dataset stores 0 both for "no workout" and for "no data". We separate the two: a day with no logged workout counts as a **likely rest day** if the watch was worn for at least 12 hours and the day falls within that person's recorded workout span. This adds **17,558** rest days.
+- **No leakage.** We changed a target-day label and confirmed that the model's inputs for that day did not change.
+- **Chronological split.** 23,151 training days, 4,113 validation days, and 4,025 test days (Jan 6 to Sep 11, 2022; 24 people).
+
 ### Dataset Access
 
 This project uses the OpenMHC-XS dataset, available through
@@ -82,10 +86,6 @@ The two files used by the final model are:
 
 - `routine_hourly_development.parquet`
 - `openmhc_hourly_sensor_values_development.parquet`
-
-- **Labels.** The dataset stores 0 both for "no workout" and for "no data". We separate the two: a day with no logged workout counts as a **likely rest day** if the watch was worn for at least 12 hours and the day falls within that person's recorded workout span. This adds **17,558** rest days.
-- **No leakage.** We changed a target-day label and confirmed that the model's inputs for that day did not change.
-- **Chronological split.** 23,151 training days, 4,113 validation days, and 4,025 test days (Jan 6 to Sep 11, 2022; 24 people).
 
 <br>
 
