@@ -10,8 +10,12 @@ Use Python 3.12.
 python -m pip install -r requirements.txt
 python train.py ROUTINE.parquet SENSORS.parquet retrained          # writes retrained/model.joblib
 python forecast.py ROUTINE.parquet SENSORS.parquet PARTICIPANT_ID 2022-03-26 --bundle retrained/model.joblib
-python verify.py                                                   # checks the saved bundle
+python verify.py                                                   # checks retrained/model.joblib
+python section3_correlations.py ROUTINE.parquet SENSORS.parquet    # Section 3, training days only
 ```
+
+For a different training output directory, use `python verify.py --bundle OUTPUT/model.joblib`.
+The Section 3 script reports Pearson correlations with the workout-day label. It uses the final model’s seven-day known-day count, smoothed seven-day workout rate, and previous-day label. Each correlation excludes days missing either value in that pair.
 
 `forecast.py` reads only dates before the forecast date. Hours run from 0 to 23; a window of 15–18 means 3 p.m. to 6 p.m. When no reminder is sent, the timing fields are left empty.
 
