@@ -37,6 +37,18 @@
 
 </details>
 
+<details>
+<summary><b>Report figures</b> (<code>results/neurips/</code>, PNG + PDF)</summary>
+
+| Figure | Shows |
+|---|---|
+| [`model_comparison_main`](results/neurips/model_comparison_main.png) | Both stages across 5 rolling CV folds, plus per-participant F1 |
+| [`model_robustness`](results/neurips/model_robustness.png) | F1 per fold and rank stability |
+| [`model1_comparison`](results/neurips/model1_comparison.png) / [`model2_comparison`](results/neurips/model2_comparison.png) | Each stage on its own |
+| [`model_comparison_table`](results/neurips/model_comparison_table.png) | Summary table ([`.tex`](results/neurips/model_comparison_table.tex), [`.csv`](results/neurips/model_comparison_table.csv)) |
+
+</details>
+
 ## Model 1 (daily): why the scores look this way
 
 ![Daily analysis](results/figures/daily_analysis.png)
@@ -580,7 +592,7 @@ The release daily and hourly HGB settings train in about 0.3 s and 8 s.
 <details>
 <summary><b>Reproduce</b></summary>
 
-Use Python 3.13 with the pinned packages in `../final_next_day_workout/requirements.txt`, plus `pyarrow`, `torch` 2.15 and `matplotlib`. The versions used are recorded in `frozen.json`.
+Use Python 3.13 and `pip install -r requirements.txt`. The versions used are recorded in `frozen.json`.
 
 ```sh
 # 1) development: tuning, rolling CV, freeze (about 1.5 h on CPU; resumable)
@@ -591,6 +603,8 @@ python posthoc.py ROUTINE.parquet SENSORS.parquet
 python explain.py
 python diagnose.py   # controlled tests + Model 1/2 analyses
 python snapshots.py ROUTINE.parquet SENSORS.parquet   # real-data snapshots
+# 4) report figures in results/neurips/ (inference only, nothing retuned)
+python neurips_data.py && python neurips_figures.py && python stage_figures.py
 # optional plumbing check on the already-used validation split
 python posthoc.py ROUTINE.parquet SENSORS.parquet --period threshold --out /tmp/dry/results
 ```
