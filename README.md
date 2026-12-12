@@ -27,7 +27,7 @@ University of Illinois Urbana-Champaign &nbsp;|&nbsp; SE 498, Fall 2026
 <tr>
 <td align="center" width="240"><br><h3>76.4%</h3>Daily F1<br><br></td>
 <td align="center" width="240"><br><h3>77.4%</h3>3-hour window hit<br><br></td>
-<td align="center" width="240"><br><h3>5.9×</h3>Fewer rest-day reminders<br><sub>vs. always remind</sub><br><br></td>
+<td align="center" width="240"><br><h3>380 vs 2,234</h3>Rest-day reminders<br><sub>Body Copilot vs. always remind</sub><br><br></td>
 </tr>
 </table>
 
