@@ -1,70 +1,69 @@
 # Body Copilot
 
-**Next-day workout reminders from wearable history.** Body Copilot decides *whether* to remind someone to work out tomorrow, and if so, *which three-hour window* to suggest. The prediction uses only data recorded before that day.
+**Forecasting tomorrow's workout window from wearable workout history.**
 
-`UIUC SE 498` · `Python 3.12+` · `scikit-learn HistGradientBoosting` · `OpenMHC-XS (96 participants, 923,904 hours)`
+Aidan Shortley · Jai Gupta · Dongchan Kim — University of Illinois Urbana-Champaign, SE 498 (Fall 2026)
 
 ---
 
+## Overview
+
+Insufficiently active adults often skip exercise because planning it takes time. Body Copilot reads a person's own Apple Watch workout history and, the night before, answers two questions:
+
+1. **Should we remind them to work out tomorrow?** (Model 1)
+2. **If so, when?** It returns a three-hour window and one best hour inside it. (Model 2)
+
+The system needs no stated preferences and no extra sensors. Every feature for day *t* comes only from days before *t*.
+
 ## How it works
 
-| Stage 1: Remind tomorrow? | Stage 2: When? |
-|:---:|:---:|
-| ![Model 1](experiments/final_next_day_workout/architecture/Model_1_Workout_Day.png) | ![Model 2](experiments/final_next_day_workout/architecture/Model_2_Workout_Time.png) |
-| 13 weekday and workout-history features → workout probability → remind if ≥ 0.474 | 97 hour-level features → 24 hourly scores → best 3-hour window and preferred hour |
+| Step | What happens |
+|---|---|
+| **Sensing** | An Apple Watch records workouts, heart rate, steps and active energy. |
+| **Pre-processing** | Hourly records become three-value labels: workout, no workout, unknown. Heart rate, steps and energy are used only to tell whether the watch was worn, which lets us label likely rest days. |
+| **Model 1** | A gradient-boosted classifier (100 trees) uses 13 routine features from the previous 56 days to estimate the chance of a workout tomorrow. Below the cutoff τ = 0.474, no reminder is sent. |
+| **Model 2** | One gradient-boosted classifier (120 trees) scores each of the 24 hours using 97 hour-level features. |
+| **Output** | The hourly scores are summed over every three consecutive hours. The window with the largest total is recommended, together with its highest-scoring hour. |
 
-## Results
+## Data
 
-Held-out score period (Jan 6 to Sep 11, 2022; 4,025 labeled days; 24 participants). The model was frozen before scoring.
+[OpenMHC-XS](https://arxiv.org/abs/2607.16235) hourly Apple Watch data: **96 participants, 38,496 person-days, 923,904 person-hours**.
 
-| Metric | Previous pipeline | **Final model** |
-|---|---:|---:|
-| Daily workout F1 | 63.6% | **76.4%** |
-| Daily accuracy | 60.4% | **79.4%** |
-| Rest days that got a reminder | 1,196 / 2,234 | **380 / 2,234** |
-| Successful windows per reminder sent | 41.9% | **60.3%** |
-| 3-hour window hit, correctly flagged days | 77.8% | 77.4% |
+- **Labels.** The dataset stores 0 both for "no workout" and for "no data". We separate the two: a day with no logged workout counts as a **likely rest day** if the watch was worn for at least 12 hours and the day falls within that person's recorded workout span. This adds **17,558** rest days.
+- **No leakage.** We changed a target-day label and confirmed that the model's inputs for that day did not change.
+- **Chronological split.** 23,151 training days, 4,113 validation days, and 4,025 test days (Jan 6 to Sep 11, 2022; 24 people).
 
-The daily F1 gain is **+12.8 pts** (paired participant bootstrap, 95% CI +6.0 to +20.7).
+## Results (test set: 4,025 days)
 
-### Is HGB the right model? We tested 14 alternatives.
+| | Body Copilot | Weekday rule | Always remind |
+|---|---:|---:|---:|
+| **Daily F1** (Model 1) | **76.4%** | 73.1% | 61.6% |
+| Daily accuracy | **79.4%** | – | – |
+| Reminders sent on rest days | **380 / 2,234** | – | 2,234 / 2,234 |
+| Workout days with a correctly timed window | **58.0%** | 53.9% | – |
 
-![Model comparison](experiments/model_comparison/results/neurips/model_comparison_main.png)
+On the workout days Model 1 flagged correctly, Model 2's **three-hour window contained the workout 77.4%** of the time. Its **single best hour was correct 60.8%** of the time.
 
-- **Daily stage:** the classical models tie within about 1 pt, because the signal is a simple weekly habit.
-- **Timing stage:** deep sequence models lose 6 to 22 pts, because they learn the *average* person's schedule instead of each individual's.
-- **What limits accuracy is the data, not the model choice.** Most misses come from people whose workout times are irregular.
+**Ablation.** Adding heart-rate, step and energy features to Model 2 lowered the validation window hit rate from 67.72% to 67.12%. The final model therefore uses workout history alone.
 
-→ [Full comparison report](experiments/model_comparison/README.md)
+**Limitations.** A workout counts only if the watch logged it, so some inferred rest days may hide unrecorded workouts. People who exercise in short bursts, or whose schedule changes for one-off events, are harder to predict from their history alone.
 
-## Repository map
+## Repository
 
-| | Folder | What's inside |
-|:---:|---|---|
-| ⭐ | [`experiments/final_next_day_workout`](experiments/final_next_day_workout/README.md) | **Final model:** training, forecasting, evaluation, architecture diagrams |
-| ⭐ | [`experiments/model_comparison`](experiments/model_comparison/README.md) | **Model selection study:** 14 models, rolling CV, controlled diagnostics, report figures |
-| | [`experiments/next_day_workout`](experiments/next_day_workout/README.md) | Earlier iteration: three-hour forecast and class presentation |
-| | [`experiments/four_hour_windows`](experiments/four_hour_windows/README.md) | Earlier iteration: four-hour window algorithms |
-| | [`Copy_of_OpenMHC_DataSet_Preprocessing.ipynb`](Copy_of_OpenMHC_DataSet_Preprocessing.ipynb) | OpenMHC preprocessing (Colab notebook) |
-
-<details>
-<summary><b>Project timeline</b></summary>
-
-`Preprocessing` → `4-hour windows` → `3-hour next-day forecast` → **`Final two-stage model`** → **`Model comparison`**
-
-</details>
+| Folder | Contents |
+|---|---|
+| [`experiments/final_next_day_workout`](experiments/final_next_day_workout/README.md) | **Final model:** training, forecasting and evaluation |
+| [`Copy_of_OpenMHC_DataSet_Preprocessing.ipynb`](Copy_of_OpenMHC_DataSet_Preprocessing.ipynb) | OpenMHC-XS preprocessing |
+| [`experiments/model_comparison`](experiments/model_comparison/README.md) | Supplementary: Body Copilot compared against 13 alternative models and rules |
+| [`experiments/next_day_workout`](experiments/next_day_workout/README.md), [`experiments/four_hour_windows`](experiments/four_hour_windows/README.md) | Earlier iterations |
 
 ## Quickstart
 
 ```sh
 cd experiments/final_next_day_workout
 python -m pip install -r requirements.txt
-python verify.py                                   # check the bundled model
-python forecast.py DATA.parquet DATA.parquet PARTICIPANT_ID 2022-03-26
+python train.py ROUTINE.parquet SENSORS.parquet retrained
+python forecast.py ROUTINE.parquet SENSORS.parquet PARTICIPANT_ID 2022-03-26 --bundle retrained/model.joblib
 ```
 
-Each folder's README lists its own commands for training and for reproducing its results.
-
-## Data
-
-Raw OpenMHC data and participant-level tables are **not** stored in this repository; they are shared separately with the team. Put them in a local `data/` folder (excluded by `.gitignore`). Only aggregate results and figures are committed.
+Raw data and participant-level tables are not stored in this repository. Put them in a local `data/` folder, which `.gitignore` excludes.
