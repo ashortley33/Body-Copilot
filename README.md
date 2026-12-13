@@ -16,7 +16,7 @@ University of Illinois Urbana-Champaign &nbsp;|&nbsp; SE 498, Fall 2026
 
 [![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](paper/body_copilot_paper.pdf)
 &nbsp;
-[![Slides](https://img.shields.io/badge/Slides-PPTX-d24726?style=for-the-badge&logo=microsoftpowerpoint&logoColor=white)](https://raw.githubusercontent.com/ashortley33/Body-Copilot/main/paper/body_copilot_slides.pptx)
+[![Slides](https://img.shields.io/badge/Slides-PPTX-d24726?style=for-the-badge&logo=microsoftpowerpoint&logoColor=white)](paper/README.md#presentation)
 &nbsp;
 [![Results](https://img.shields.io/badge/Results-test_set-1f4e79?style=for-the-badge)](#results-test-set-4025-days)
 &nbsp;
@@ -115,7 +115,7 @@ On the workout days Model 1 flagged correctly, Model 2's **three-hour window con
 |---|---|
 | [`experiments/final_next_day_workout`](experiments/final_next_day_workout/README.md) | **Final model:** training, forecasting and evaluation |
 | [`notebooks/preprocessing.ipynb`](notebooks/preprocessing.ipynb) | OpenMHC-XS preprocessing |
-| [`paper`](paper/README.md) | Final paper ([PDF](paper/body_copilot_paper.pdf)) and presentation slides ([PPTX](https://raw.githubusercontent.com/ashortley33/Body-Copilot/main/paper/body_copilot_slides.pptx)) |
+| [`paper`](paper/README.md) | Final paper ([PDF](paper/body_copilot_paper.pdf)) and presentation slides ([view slides](paper/README.md#presentation)) |
 | [`experiments/model_comparison`](experiments/model_comparison/README.md) | Model comparison (paper Table 1): why gradient boosting |
 | [`experiments/next_day_workout`](experiments/next_day_workout/README.md), [`experiments/four_hour_windows`](experiments/four_hour_windows/README.md) | Earlier iterations |
 
